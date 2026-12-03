@@ -848,6 +848,26 @@
       }
 ];
 
+    (function applyDevMitigationThresholds() {
+      let mitActive = true;
+      try {
+        if (localStorage.getItem('cwc_mitigation_active') === 'false') mitActive = false;
+      } catch(e) {}
+      if (!mitActive) return;
+      const lark = MARIN_BENCHMARKS.find(b => b.id === 'larkspur');
+      if (lark) {
+        lark.crownNavd = 8.15;
+        lark.gutterNavd = 7.95;
+        lark.desc = "Protected by continuous marsh-edge flood berm & Creekside Dr Muscle Wall cofferdam (Dec 2026). Tidal backflow blocked up to ~8.00' NAVD88.";
+      }
+      const north = MARIN_BENCHMARKS.find(b => b.id === 'larkspurnorth');
+      if (north) {
+        north.crownNavd = 8.10;
+        north.gutterNavd = 7.85;
+        north.desc = "Protected by wetland restoration coir-log levee along lagoon bank (Dec 2026). Curb & grounds protected up to ~7.85'–8.10' NAVD88.";
+      }
+    })();
+
     
     function toggleLegendCollapse() {
       const leg = document.getElementById('floatingLegend');
