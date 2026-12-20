@@ -2363,9 +2363,9 @@
           <label style="display:flex; gap:10px; align-items:flex-start; background:rgba(56, 189, 248, 0.06); border:1px solid rgba(56, 189, 248, 0.22); border-radius:10px; padding:10px 12px; cursor:pointer;">
             <input type="checkbox" id="notifyEarlySeep" style="margin-top:2px; accent-color:#38bdf8; width:16px; height:16px;">
             <div>
-              <div id="lblAlertEarlySeep" style="font-size:0.84rem; font-weight:700; color:#38bdf8;">ℹ️ Early Heads-Up: Berm Perimeter Seep (7.80')</div>
+              <div id="lblAlertEarlySeep" style="font-size:0.84rem; font-weight:700; color:#38bdf8;">ℹ️ Early Heads-Up: Inlet Full / Minor Seam Leaks (7.60')</div>
               <div style="font-size:0.73rem; color:#cbd5e1; margin-top:2px; line-height:1.35;">
-                Advance notice (~45 min before high peak) when water approaches berm ends or flanking seepage begins.
+                Advance notice when the inlet reaches capacity and minor wall/headwall seam leaks appear, while the street coffin and inlet berm still hold the roadway clear.
               </div>
             </div>
           </label>
@@ -2660,7 +2660,7 @@
         protected: {
           crownBoundary: "Larkspur Plaza Dr center crown protected (~8.15' NAVD88) by marsh berm & Drain #1 Muscle Wall cofferdam",
           gutterBoundary: "Marsh-edge flood berm & Creekside Dr Muscle Wall cofferdam block tidal backflow up to ~8.00' NAVD88",
-          headwallSeep: 7.80,
+          headwallSeep: 7.60,
           sagGutter: 7.95,
           gutter: 7.95,
           crosswalk: 7.98,
@@ -2763,7 +2763,7 @@
       const lblCrownClear = document.getElementById('lblAlertCrownClear');
       if (lblCrownClear) lblCrownClear.textContent = mitigationActive ? "🚗 Travel Lane Re-opened & Clear (< 8.15')" : "🚗 Travel Lane Re-opened & Clear (< 7.42')";
       const lblEarlySeep = document.getElementById('lblAlertEarlySeep');
-      if (lblEarlySeep) lblEarlySeep.textContent = mitigationActive ? "ℹ️ Early Heads-Up: Berm Perimeter Seep (7.80')" : "ℹ️ Early Heads-Up: Inlet Full / Sidewalk Seep (7.10')";
+      if (lblEarlySeep) lblEarlySeep.textContent = mitigationActive ? "ℹ️ Early Heads-Up: Inlet Full / Minor Seam Leaks (7.60')" : "ℹ️ Early Heads-Up: Inlet Full / Sidewalk Seep (7.10')";
       const lblGutterClear = document.getElementById('lblAlertGutterClear');
       if (lblGutterClear) lblGutterClear.textContent = mitigationActive ? "✅ Complete All-Clear: Gutters Fully Dry (≤ 7.95')" : "✅ Complete All-Clear: Gutters Fully Dry (≤ 7.15')";
     }
@@ -6269,7 +6269,7 @@
       applyHashTab();
       window.addEventListener('hashchange', applyHashTab);
       if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js?v=cwc-wet-v77').catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=cwc-wet-v78').catch(() => {});
       }
       applyVehicleAndCarView();
       initHydrographDragScrub();
