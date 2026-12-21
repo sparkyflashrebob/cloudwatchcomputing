@@ -2125,7 +2125,7 @@
       <div class="setting-group">
         <label style="display:flex; justify-content:space-between; align-items:center;">
           <span>Marin County Hotspots (by City)</span>
-          <span style="font-size:0.75rem; color:var(--text-muted);" id="hotspotCountBadge">12 Hotspots + GPS</span>
+          <span style="font-size:0.75rem; color:var(--text-muted);" id="hotspotCountBadge">16 Hotspots + GPS</span>
         </label>
         <select id="selectHotspot" class="styled-dropdown" onchange="selectLocation(this.value)">
           <optgroup label="📍 Live GPS Survey">
@@ -2138,6 +2138,12 @@
             <option value="greenbraeboardwalk">📍 Greenbrae Boardwalk — Boardwalk Deck 7.43'</option>
             <option value="creek">📍 Corte Madera Creek Pathway (Kentfield / Larkspur) — Trail 6.40' - 8.00'</option>
             <option value="ross">🌊 Corte Madera Creek at Ross (USGS 11460000 Upstream Gauge) — Action 15.0' / Minor 17.0'</option>
+          </optgroup>
+          <optgroup label="Marin County USGS Creek Gauges">
+            <option value="novato">🌊 Novato Creek at Novato (USGS 11459500) — Action 11.0' / Minor 13.0'</option>
+            <option value="redwoodmuir">🌊 Redwood Creek at Muir Beach (USGS 11460151) — Action 6.0' / Minor 7.3'</option>
+            <option value="lagunitasspt">🌊 Lagunitas Creek at S.P. Taylor Park (USGS 11460400) — Creek Stage</option>
+            <option value="lagunitaspr">🌊 Lagunitas Creek nr Pt. Reyes Station (USGS 11460600) — Action 19.5' / Minor 22.0'</option>
           </optgroup>
           <optgroup label="Corte Madera">
             <option value="luckyramp">📍 Lucky Dr (Doherty Dr to Fifer Ave Closure Zone) — Roadway 6.15'</option>
@@ -2212,6 +2218,30 @@
             <div>
               <div class="select-card-name">🌊 Corte Madera Creek at Ross (USGS 11460000)</div>
               <div class="select-card-detail">Ross (Upstream) • Action: 15.0' | Minor: 17.0' | Mod: 20.0' | Maj: 23.0'</div>
+            </div>
+          </div>
+          <div class="select-card" id="loc-novato" onclick="selectLocation('novato')">
+            <div>
+              <div class="select-card-name">🌊 Novato Creek at Novato (USGS 11459500)</div>
+              <div class="select-card-detail">Novato • Action: 11.0' | Minor: 13.0' | Mod: 15.6' | Maj: 17.0'</div>
+            </div>
+          </div>
+          <div class="select-card" id="loc-redwoodmuir" onclick="selectLocation('redwoodmuir')">
+            <div>
+              <div class="select-card-name">🌊 Redwood Creek at Muir Beach (USGS 11460151)</div>
+              <div class="select-card-detail">Muir Beach (Hwy 1) • Action: 6.0' | Minor: 7.3' | Mod: 9.0' | Maj: 12.0'</div>
+            </div>
+          </div>
+          <div class="select-card" id="loc-lagunitasspt" onclick="selectLocation('lagunitasspt')">
+            <div>
+              <div class="select-card-name">🌊 Lagunitas Creek at S.P. Taylor Park (USGS 11460400)</div>
+              <div class="select-card-detail">Lagunitas • Live Creek Stage &amp; Flow Telemetry</div>
+            </div>
+          </div>
+          <div class="select-card" id="loc-lagunitaspr" onclick="selectLocation('lagunitaspr')">
+            <div>
+              <div class="select-card-name">🌊 Lagunitas Creek nr Pt. Reyes Station (USGS 11460600)</div>
+              <div class="select-card-detail">Pt. Reyes Station • Action: 19.5' | Minor: 22.0' | Mod: 25.0' | Maj: 27.0'</div>
             </div>
           </div>
           <div class="select-card" id="loc-tam" onclick="selectLocation('tam')">
@@ -2597,6 +2627,7 @@
       ross: {
         name: "Corte Madera Creek at Ross (USGS 11460000)",
         isFluvialGauge: true,
+        usgsSiteId: "11460000",
         actionStage: 15.0,
         minorStage: 17.0,
         moderateStage: 20.0,
@@ -2611,6 +2642,87 @@
         crown: 17.0,
         priusSag: 20.0,
         stall: 23.0,
+        lagMinutes: 60
+      },
+      novato: {
+        name: "Novato Creek at Novato (USGS 11459500)",
+        isFluvialGauge: true,
+        usgsSiteId: "11459500",
+        actionStage: 11.0,
+        minorStage: 13.0,
+        moderateStage: 15.6,
+        majorStage: 17.0,
+        roadBoundary: "Novato Creek channel & downtown Novato corridor",
+        crownBoundary: "NWS Minor Flood Stage (13.0' Sensor Datum)",
+        gutterBoundary: "NWS Action Stage (11.0' Sensor Datum)",
+        gutter: 11.0,
+        sagGutter: 11.0,
+        frontGutter: 11.0,
+        yellow: 11.0,
+        crown: 13.0,
+        priusSag: 15.6,
+        stall: 17.0,
+        lagMinutes: 60
+      },
+      redwoodmuir: {
+        name: "Redwood Creek at Hwy 1 Bridge, Muir Beach (USGS 11460151)",
+        isFluvialGauge: true,
+        usgsSiteId: "11460151",
+        actionStage: 6.0,
+        minorStage: 7.3,
+        moderateStage: 9.0,
+        majorStage: 12.0,
+        roadBoundary: "Redwood Creek & Highway 1 bridge at Muir Beach",
+        crownBoundary: "NWS Minor Flood Stage (7.3' Sensor Datum)",
+        gutterBoundary: "NWS Action Stage (6.0' Sensor Datum)",
+        gutter: 6.0,
+        sagGutter: 6.0,
+        frontGutter: 6.0,
+        yellow: 6.0,
+        crown: 7.3,
+        priusSag: 9.0,
+        stall: 12.0,
+        lagMinutes: 60
+      },
+      lagunitasspt: {
+        name: "Lagunitas Creek at Samuel P. Taylor State Park (USGS 11460400)",
+        isFluvialGauge: true,
+        usgsSiteId: "11460400",
+        actionStage: 8.0,
+        minorStage: 10.0,
+        moderateStage: 12.0,
+        majorStage: 14.0,
+        hasAdvisoryOnly: true,
+        roadBoundary: "Lagunitas Creek channel through Samuel P. Taylor State Park",
+        crownBoundary: "Elevated Creek Stage (10.0' Sensor Datum)",
+        gutterBoundary: "Bankfull Watch (8.0' Sensor Datum)",
+        gutter: 8.0,
+        sagGutter: 8.0,
+        frontGutter: 8.0,
+        yellow: 8.0,
+        crown: 10.0,
+        priusSag: 12.0,
+        stall: 14.0,
+        lagMinutes: 60
+      },
+      lagunitaspr: {
+        name: "Lagunitas Creek nr Pt. Reyes Station (USGS 11460600)",
+        isFluvialGauge: true,
+        usgsSiteId: "11460600",
+        actionStage: 19.5,
+        minorStage: 22.0,
+        moderateStage: 25.0,
+        majorStage: 27.0,
+        roadBoundary: "Lagunitas Creek & Hwy 1 approach near Point Reyes Station",
+        crownBoundary: "NWS Minor Flood Stage (22.0' Sensor Datum)",
+        gutterBoundary: "NWS Action Stage (19.5' Sensor Datum)",
+        gutter: 19.5,
+        sagGutter: 19.5,
+        frontGutter: 19.5,
+        yellow: 19.5,
+        crown: 22.0,
+        priusSag: 25.0,
+        stall: 27.0,
         lagMinutes: 60
       },
       larkspurnorth: {
@@ -2824,6 +2936,13 @@
     let liveCreekFlowCfs = 1.0; // USGS 11460000 Corte Madera Creek at Ross discharge (cfs)
     let liveCreekStageFt = 4.24; // USGS 11460000 gage height (ft)
     let liveCreekRunoffFt = 0.0; // Fluvial creek backwater head at Larkspur (ft)
+    let usgsSitesLive = {
+      '11460000': { stage: 4.64, cfs: 14 },
+      '11459500': { stage: 2.95, cfs: 5 },
+      '11460151': { stage: 1.11, cfs: 3 },
+      '11460400': { stage: 2.42, cfs: 38 },
+      '11460600': { stage: 1.91, cfs: 65 }
+    };
     let liveRain24hIn = 0.0; // Rolling 24h precipitation in Larkspur (in)
     let liveRain6hIn = 0.0; // Rolling 6h precipitation in Larkspur (in)
     let liveRainRateInHr = 0.0; // Current hourly rainfall rate (in/hr)
@@ -3767,8 +3886,8 @@
       const urlPredMonterey = 'https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?date=latest&station=9413450&product=predictions&datum=NAVD&time_zone=lst_ldt&units=english&format=json';
       const urlPredGG = `https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=${yStr}&range=48&station=9414290&product=predictions&datum=NAVD&time_zone=lst_ldt&units=english&interval=6&format=json`;
       const urlPredCM = `https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=${yStr}&range=72&station=9414863&product=predictions&datum=NAVD&time_zone=lst_ldt&units=english&interval=6&format=json`;
-      // Multi-site USGS query: 11460000 (Corte Madera Creek at Ross) + 11447650 (Sacramento River at Freeport)
-      const urlUsgsMulti = 'https://waterservices.usgs.gov/nwis/iv/?format=json&sites=11460000,11447650&period=P2D&parameterCd=00060,00065';
+      // Multi-site USGS query: Marin County creeks + Sacramento River at Freeport
+      const urlUsgsMulti = 'https://waterservices.usgs.gov/nwis/iv/?format=json&sites=11460000,11447650,11459500,11460151,11460400,11460600&period=P2D&parameterCd=00060,00065';
       const urlOpenMeteo = 'https://api.open-meteo.com/v1/forecast?latitude=37.9408&longitude=-122.5349&hourly=precipitation,rain&current=precipitation,rain&past_days=2&forecast_days=2&timezone=America%2FLos_Angeles&precipitation_unit=inch';
 
       try {
@@ -3857,7 +3976,7 @@
                   liveDeltaRunoffFt = computeDeltaRunoffHeadFt(liveSacFlowCfs);
                 }
               }
-            } else {
+            } else if (siteCode === '11460000') {
               // Corte Madera Creek at Ross
               vals.forEach(pt => {
                 const vNum = parseFloat(pt.value);
@@ -3868,6 +3987,14 @@
                 if (pcode === '00060') byTimeRoss[pt.dateTime].cfs = vNum;
                 if (pcode === '00065') byTimeRoss[pt.dateTime].stage = vNum;
               });
+            } else if (siteCode && vals.length > 0) {
+              // Other Marin County USGS Creek Gauges (11459500, 11460151, 11460400, 11460600)
+              const latestVal = parseFloat(vals[vals.length - 1].value);
+              if (!isNaN(latestVal) && latestVal >= 0) {
+                if (!usgsSitesLive[siteCode]) usgsSitesLive[siteCode] = { stage: 0, cfs: 0 };
+                if (pcode === '00060') usgsSitesLive[siteCode].cfs = Math.round(latestVal);
+                if (pcode === '00065') usgsSitesLive[siteCode].stage = parseFloat(latestVal.toFixed(2));
+              }
             }
           });
 
@@ -3887,6 +4014,7 @@
             liveCreekFlowCfs = Math.round(effFlow);
             liveCreekStageFt = parseFloat(effStage.toFixed(2));
             liveCreekRunoffFt = computeCreekRunoffHeadFt(liveCreekFlowCfs);
+            usgsSitesLive['11460000'] = { stage: liveCreekStageFt, cfs: liveCreekFlowCfs };
           }
         }
 
@@ -4490,8 +4618,11 @@
       const valTwlEl = document.getElementById('valTWL');
       const valTwlSubEl = document.getElementById('valTWLMLLW');
       if (cfg.isFluvialGauge) {
-        valTwlEl.innerHTML = `${liveCreekStageFt.toFixed(2)} <span>ft Stage (USGS)</span>`;
-        valTwlSubEl.textContent = `Flow: ${Math.round(liveCreekFlowCfs)} cfs • Action: ${cfg.actionStage.toFixed(1)}' | Minor: ${cfg.minorStage.toFixed(1)}'`;
+        const siteData = (cfg.usgsSiteId && usgsSitesLive[cfg.usgsSiteId]) || { stage: liveCreekStageFt, cfs: liveCreekFlowCfs };
+        valTwlEl.innerHTML = `${siteData.stage.toFixed(2)} <span>ft Stage (USGS)</span>`;
+        valTwlSubEl.textContent = cfg.hasAdvisoryOnly
+          ? `Flow: ${Math.round(siteData.cfs)} cfs • Bankfull Watch: ${cfg.actionStage.toFixed(1)}'`
+          : `Flow: ${Math.round(siteData.cfs)} cfs • Action: ${cfg.actionStage.toFixed(1)}' | Minor: ${cfg.minorStage.toFixed(1)}'`;
       } else if (streetLevel > twl + 0.04) {
         valTwlEl.innerHTML = `${streetLevel.toFixed(2)} <span>ft NAVD88 (Street)</span>`;
         valTwlSubEl.textContent = `🌊 Creek TWL: ${twl.toFixed(2)}' • 🌧️ Street Basin Retained`;
@@ -4838,17 +4969,24 @@
       }
 
       if (cfg.isFluvialGauge) {
-        const stg = liveCreekStageFt;
+        const siteData = (cfg.usgsSiteId && usgsSitesLive[cfg.usgsSiteId]) || { stage: liveCreekStageFt, cfs: liveCreekFlowCfs };
+        const stg = siteData.stage;
+        const cfsVal = Math.round(siteData.cfs);
+        const shortLoc = cfg.name.split(' (')[0];
+        const uId = cfg.usgsSiteId || '11460000';
         if (stg >= cfg.majorStage) {
-          applyHeroState('red', '🚨 MAJOR FLOOD STAGE', `Ross Creek Major Flood (${stg.toFixed(2)}' ≥ ${cfg.majorStage}')`, `USGS 11460000 at Ross (${Math.round(liveCreekFlowCfs)} cfs) has reached NWS Major Flood Stage. Significant downstream runoff surge heading toward Larkspur.`, 'DOWNSTREAM SURGE:', `ACTIVE (${Math.round(liveCreekFlowCfs)} cfs)`, { label: 'UPSTREAM FLOOD STAGE:', text: `Major Flood Stage (≥ ${cfg.majorStage.toFixed(1)}' Sensor Datum)` });
+          applyHeroState('red', '🚨 MAJOR FLOOD STAGE', `${shortLoc} Major Flood (${stg.toFixed(2)}' ≥ ${cfg.majorStage}')`, `USGS ${uId} (${cfsVal} cfs) has reached NWS Major Flood Stage.`, 'CREEK FLOW:', `${cfsVal} cfs`, { label: 'FLOOD STAGE:', text: `Major Flood Stage (≥ ${cfg.majorStage.toFixed(1)}' Sensor Datum)` });
         } else if (stg >= cfg.moderateStage) {
-          applyHeroState('red', '🔴 MODERATE FLOOD STAGE', `Ross Creek Moderate Flood (${stg.toFixed(2)}' ≥ ${cfg.moderateStage}')`, `USGS 11460000 at Ross (${Math.round(liveCreekFlowCfs)} cfs) has reached NWS Moderate Flood Stage. Expect elevated backwater head downstream.`, 'CREEK FLOW:', `${Math.round(liveCreekFlowCfs)} cfs`, { label: 'UPSTREAM FLOOD STAGE:', text: `Moderate Flood Stage (≥ ${cfg.moderateStage.toFixed(1)}' Sensor Datum)` });
+          applyHeroState('red', '🔴 MODERATE FLOOD STAGE', `${shortLoc} Moderate Flood (${stg.toFixed(2)}' ≥ ${cfg.moderateStage}')`, `USGS ${uId} (${cfsVal} cfs) has reached NWS Moderate Flood Stage.`, 'CREEK FLOW:', `${cfsVal} cfs`, { label: 'FLOOD STAGE:', text: `Moderate Flood Stage (≥ ${cfg.moderateStage.toFixed(1)}' Sensor Datum)` });
         } else if (stg >= cfg.minorStage) {
-          applyHeroState('yellow', '⚠️ MINOR FLOOD STAGE', `Ross Creek Minor Flood (${stg.toFixed(2)}' ≥ ${cfg.minorStage}')`, `USGS 11460000 at Ross (${Math.round(liveCreekFlowCfs)} cfs) is at Minor Flood Stage. Monitor downstream Larkspur tidal gates.`, 'CREEK FLOW:', `${Math.round(liveCreekFlowCfs)} cfs`, { label: 'UPSTREAM FLOOD STAGE:', text: `Minor Flood Stage (≥ ${cfg.minorStage.toFixed(1)}' Sensor Datum)` });
+          applyHeroState('yellow', '⚠️ MINOR FLOOD STAGE', `${shortLoc} Minor Flood (${stg.toFixed(2)}' ≥ ${cfg.minorStage}')`, `USGS ${uId} (${cfsVal} cfs) is at Minor Flood Stage.`, 'CREEK FLOW:', `${cfsVal} cfs`, { label: 'FLOOD STAGE:', text: `Minor Flood Stage (≥ ${cfg.minorStage.toFixed(1)}' Sensor Datum)` });
         } else if (stg >= cfg.actionStage) {
-          applyHeroState('yellow', '🟡 ACTION STAGE', `Ross Creek Action Stage (${stg.toFixed(2)}' ≥ ${cfg.actionStage}')`, `USGS 11460000 at Ross (${Math.round(liveCreekFlowCfs)} cfs) has reached NWS Action Stage. Runoff head building upstream.`, 'CREEK FLOW:', `${Math.round(liveCreekFlowCfs)} cfs`, { label: 'UPSTREAM ACTION STAGE:', text: `Action Stage (≥ ${cfg.actionStage.toFixed(1)}' Sensor Datum)` });
+          applyHeroState('yellow', '🟡 ACTION STAGE', `${shortLoc} Action Stage (${stg.toFixed(2)}' ≥ ${cfg.actionStage}')`, `USGS ${uId} (${cfsVal} cfs) has reached NWS Action Stage.`, 'CREEK FLOW:', `${cfsVal} cfs`, { label: 'ACTION STAGE:', text: `Action Stage (≥ ${cfg.actionStage.toFixed(1)}' Sensor Datum)` });
         } else {
-          applyHeroState('green', '🟢 NORMAL BASEFLOW', `Ross Creek Normal (${stg.toFixed(2)}' Stage • ${Math.round(liveCreekFlowCfs)} cfs)`, `USGS 11460000 upstream gauge is well below NWS Action (${cfg.actionStage.toFixed(1)}'), Minor (${cfg.minorStage.toFixed(1)}'), Moderate (${cfg.moderateStage.toFixed(1)}'), and Major (${cfg.majorStage.toFixed(1)}') flood stages.`, 'UPSTREAM CLEARANCE:', `${(cfg.actionStage - stg).toFixed(2)}' below Action`, null);
+          const stageDesc = cfg.hasAdvisoryOnly
+            ? `USGS ${uId} live creek gauge is at normal baseflow (${stg.toFixed(2)}' stage, ${cfsVal} cfs).`
+            : `USGS ${uId} gauge is well below NWS Action (${cfg.actionStage.toFixed(1)}'), Minor (${cfg.minorStage.toFixed(1)}'), Moderate (${cfg.moderateStage.toFixed(1)}'), and Major (${cfg.majorStage.toFixed(1)}') flood stages.`;
+          applyHeroState('green', '🟢 NORMAL BASEFLOW', `${shortLoc} Normal (${stg.toFixed(2)}' • ${cfsVal} cfs)`, stageDesc, 'CLEARANCE:', `${(cfg.actionStage - stg).toFixed(2)}' below Action`, null);
         }
       } else if (effectiveCrownDepthIn >= Math.min(activeVehicleClearance, 4.8)) {
         // Condition 1: Roadway Submerged & Impassable for Small Cars
@@ -6311,7 +6449,7 @@
       applyHashTab();
       window.addEventListener('hashchange', applyHashTab);
       if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js?v=cwc-wet-v79').catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=cwc-wet-v80').catch(() => {});
       }
       applyVehicleAndCarView();
       initHydrographDragScrub();
