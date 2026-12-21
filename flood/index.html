@@ -2125,18 +2125,19 @@
       <div class="setting-group">
         <label style="display:flex; justify-content:space-between; align-items:center;">
           <span>Marin County Hotspots (by City)</span>
-          <span style="font-size:0.75rem; color:var(--text-muted);" id="hotspotCountBadge">11 Hotspots + GPS</span>
+          <span style="font-size:0.75rem; color:var(--text-muted);" id="hotspotCountBadge">12 Hotspots + GPS</span>
         </label>
         <select id="selectHotspot" class="styled-dropdown" onchange="selectLocation(this.value)">
           <optgroup label="📍 Live GPS Survey">
             <option value="custom">📍 Use My Current Location (GPS &amp; USGS 3DEP Elevation)</option>
           </optgroup>
-          <optgroup label="Larkspur &amp; Kentfield">
+          <optgroup label="Larkspur, Ross &amp; Kentfield">
             <option value="larkspur" selected>📍 Larkspur Plaza Dr (at Creekside Dr / Sag Crosswalk) — Crown 7.42'</option>
             <option value="larkspurnorth">📍 Larkspur Plaza Dr North (#617 / Heather Gardens) — Crown 7.41'</option>
             <option value="boardwalk">📍 Boardwalk One (at Corte Madera Creek) — Deck 8.04'</option>
             <option value="greenbraeboardwalk">📍 Greenbrae Boardwalk — Boardwalk Deck 7.43'</option>
             <option value="creek">📍 Corte Madera Creek Pathway (Kentfield / Larkspur) — Trail 6.40' - 8.00'</option>
+            <option value="ross">🌊 Corte Madera Creek at Ross (USGS 11460000 Upstream Gauge) — Action 15.0' / Minor 17.0'</option>
           </optgroup>
           <optgroup label="Corte Madera">
             <option value="luckyramp">📍 Lucky Dr (Doherty Dr to Fifer Ave Closure Zone) — Roadway 6.15'</option>
@@ -2205,6 +2206,12 @@
             <div>
               <div class="select-card-name">📍 Manzanita Park &amp; Ride (Shoreline Hwy &amp; Hwy 101)</div>
               <div class="select-card-detail">Mill Valley • Lot Floods: 7.20' | Impassable: 7.45'</div>
+            </div>
+          </div>
+          <div class="select-card" id="loc-ross" onclick="selectLocation('ross')">
+            <div>
+              <div class="select-card-name">🌊 Corte Madera Creek at Ross (USGS 11460000)</div>
+              <div class="select-card-detail">Ross (Upstream) • Action: 15.0' | Minor: 17.0' | Mod: 20.0' | Maj: 23.0'</div>
             </div>
           </div>
           <div class="select-card" id="loc-tam" onclick="selectLocation('tam')">
@@ -2585,6 +2592,25 @@
         crown: 8.00,    // Paved path overflow threshold
         priusSag: 8.50,
         stall: 8.20,
+        lagMinutes: 60
+      },
+      ross: {
+        name: "Corte Madera Creek at Ross (USGS 11460000)",
+        isFluvialGauge: true,
+        actionStage: 15.0,
+        minorStage: 17.0,
+        moderateStage: 20.0,
+        majorStage: 23.0,
+        roadBoundary: "Upstream Corte Madera Creek channel through Ross & Kentfield",
+        crownBoundary: "NWS Minor Flood Stage (17.0' Sensor Datum)",
+        gutterBoundary: "NWS Action Stage (15.0' Sensor Datum)",
+        gutter: 15.0,
+        sagGutter: 15.0,
+        frontGutter: 15.0,
+        yellow: 15.0,
+        crown: 17.0,
+        priusSag: 20.0,
+        stall: 23.0,
         lagMinutes: 60
       },
       larkspurnorth: {
@@ -4463,7 +4489,10 @@
 
       const valTwlEl = document.getElementById('valTWL');
       const valTwlSubEl = document.getElementById('valTWLMLLW');
-      if (streetLevel > twl + 0.04) {
+      if (cfg.isFluvialGauge) {
+        valTwlEl.innerHTML = `${liveCreekStageFt.toFixed(2)} <span>ft Stage (USGS)</span>`;
+        valTwlSubEl.textContent = `Flow: ${Math.round(liveCreekFlowCfs)} cfs • Action: ${cfg.actionStage.toFixed(1)}' | Minor: ${cfg.minorStage.toFixed(1)}'`;
+      } else if (streetLevel > twl + 0.04) {
         valTwlEl.innerHTML = `${streetLevel.toFixed(2)} <span>ft NAVD88 (Street)</span>`;
         valTwlSubEl.textContent = `🌊 Creek TWL: ${twl.toFixed(2)}' • 🌧️ Street Basin Retained`;
       } else {
@@ -4808,7 +4837,20 @@
         }
       }
 
-      if (effectiveCrownDepthIn >= Math.min(activeVehicleClearance, 4.8)) {
+      if (cfg.isFluvialGauge) {
+        const stg = liveCreekStageFt;
+        if (stg >= cfg.majorStage) {
+          applyHeroState('red', '🚨 MAJOR FLOOD STAGE', `Ross Creek Major Flood (${stg.toFixed(2)}' ≥ ${cfg.majorStage}')`, `USGS 11460000 at Ross (${Math.round(liveCreekFlowCfs)} cfs) has reached NWS Major Flood Stage. Significant downstream runoff surge heading toward Larkspur.`, 'DOWNSTREAM SURGE:', `ACTIVE (${Math.round(liveCreekFlowCfs)} cfs)`, { label: 'UPSTREAM FLOOD STAGE:', text: `Major Flood Stage (≥ ${cfg.majorStage.toFixed(1)}' Sensor Datum)` });
+        } else if (stg >= cfg.moderateStage) {
+          applyHeroState('red', '🔴 MODERATE FLOOD STAGE', `Ross Creek Moderate Flood (${stg.toFixed(2)}' ≥ ${cfg.moderateStage}')`, `USGS 11460000 at Ross (${Math.round(liveCreekFlowCfs)} cfs) has reached NWS Moderate Flood Stage. Expect elevated backwater head downstream.`, 'CREEK FLOW:', `${Math.round(liveCreekFlowCfs)} cfs`, { label: 'UPSTREAM FLOOD STAGE:', text: `Moderate Flood Stage (≥ ${cfg.moderateStage.toFixed(1)}' Sensor Datum)` });
+        } else if (stg >= cfg.minorStage) {
+          applyHeroState('yellow', '⚠️ MINOR FLOOD STAGE', `Ross Creek Minor Flood (${stg.toFixed(2)}' ≥ ${cfg.minorStage}')`, `USGS 11460000 at Ross (${Math.round(liveCreekFlowCfs)} cfs) is at Minor Flood Stage. Monitor downstream Larkspur tidal gates.`, 'CREEK FLOW:', `${Math.round(liveCreekFlowCfs)} cfs`, { label: 'UPSTREAM FLOOD STAGE:', text: `Minor Flood Stage (≥ ${cfg.minorStage.toFixed(1)}' Sensor Datum)` });
+        } else if (stg >= cfg.actionStage) {
+          applyHeroState('yellow', '🟡 ACTION STAGE', `Ross Creek Action Stage (${stg.toFixed(2)}' ≥ ${cfg.actionStage}')`, `USGS 11460000 at Ross (${Math.round(liveCreekFlowCfs)} cfs) has reached NWS Action Stage. Runoff head building upstream.`, 'CREEK FLOW:', `${Math.round(liveCreekFlowCfs)} cfs`, { label: 'UPSTREAM ACTION STAGE:', text: `Action Stage (≥ ${cfg.actionStage.toFixed(1)}' Sensor Datum)` });
+        } else {
+          applyHeroState('green', '🟢 NORMAL BASEFLOW', `Ross Creek Normal (${stg.toFixed(2)}' Stage • ${Math.round(liveCreekFlowCfs)} cfs)`, `USGS 11460000 upstream gauge is well below NWS Action (${cfg.actionStage.toFixed(1)}'), Minor (${cfg.minorStage.toFixed(1)}'), Moderate (${cfg.moderateStage.toFixed(1)}'), and Major (${cfg.majorStage.toFixed(1)}') flood stages.`, 'UPSTREAM CLEARANCE:', `${(cfg.actionStage - stg).toFixed(2)}' below Action`, null);
+        }
+      } else if (effectiveCrownDepthIn >= Math.min(activeVehicleClearance, 4.8)) {
         // Condition 1: Roadway Submerged & Impassable for Small Cars
         applyHeroState(
           'red',
@@ -4841,7 +4883,7 @@
           getStreetClearanceCountdown('crosswalk'),
           { label: 'AFFECTED INTERSECTION & CROSSWALK BOUNDARY:', text: `Pedestrian crosswalk (${crosswalkThresh.toFixed(2)}'), Creekside Dr intersection apron (${creeksideThresh.toFixed(2)}'), and curb gutters (${gutterLowPoint.toFixed(2)}') flooded; ${cfg.name.split(' (')[0]} center crown (${crownElev.toFixed(2)}') passable.` }
         );
-      } else if (effectiveGutterDepthIn > 0.2 || (isWetStorm && streetLevel > gutterLowPoint) || (streetLevel >= 7.28)) {
+      } else if (effectiveGutterDepthIn > 0.2 || (isWetStorm && streetLevel > gutterLowPoint) || (streetLevel >= dryGutterMin)) {
         // Condition 3B: Center Road Open • Low Curb Gutters Wet
         applyHeroState(
           'yellow',
@@ -6269,7 +6311,7 @@
       applyHashTab();
       window.addEventListener('hashchange', applyHashTab);
       if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js?v=cwc-wet-v78').catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=cwc-wet-v79').catch(() => {});
       }
       applyVehicleAndCarView();
       initHydrographDragScrub();

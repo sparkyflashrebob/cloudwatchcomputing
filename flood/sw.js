@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cwc-wet-v78';
+const CACHE_NAME = 'cwc-wet-v79';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
