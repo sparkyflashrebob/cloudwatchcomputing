@@ -2943,6 +2943,9 @@
     let usgsFlowSeries = []; // [{ tMs, cfs, stage }]
     let rainHourlySeries = []; // [{ tMs, precipIn }]
     let tideTimeline = []; // 288 points: Index 0 = -24h, Index 144 = NOW, Index 288 = +24h
+    let predDataCache = [];
+    let obsDataCache = [];
+    let ggPredDataCache = [];
     let currentScrubIdx = 144; // Starts at Center (LIVE NOW)
     let nextHighTideObj = null;
 
@@ -3687,9 +3690,13 @@
           if (snap.liveRainRateInHr !== undefined) liveRainRateInHr = snap.liveRainRateInHr;
           if (Array.isArray(snap.usgsFlowSeries)) usgsFlowSeries = snap.usgsFlowSeries;
           if (Array.isArray(snap.rainHourlySeries)) rainHourlySeries = snap.rainHourlySeries;
-          tideTimeline = generate48HourTimeline(snap.predData, snap.obsData || [], snap.ggPredData || []);
+          predDataCache = snap.predData;
+          obsDataCache = snap.obsData || [];
+          ggPredDataCache = snap.ggPredData || [];
+          tideTimeline = generate48HourTimeline(predDataCache, obsDataCache, ggPredDataCache);
           nextHighTideObj = findNextHighTide(tideTimeline);
           renderSvgHydrograph();
+          renderTideExtremes();
           updateUI();
         }
       } catch (err) {
@@ -4062,6 +4069,9 @@
         console.error("fetchLiveNOAA error:", e);
       }
 
+      predDataCache = predData;
+      obsDataCache = obsData;
+      ggPredDataCache = ggPredData;
       tideTimeline = generate48HourTimeline(predData, obsData, ggPredData);
       nextHighTideObj = findNextHighTide(tideTimeline);
 
@@ -6513,7 +6523,7 @@
       applyHashTab();
       window.addEventListener('hashchange', applyHashTab);
       if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js?v=cwc-wet-v81').catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=cwc-wet-v82').catch(() => {});
       }
       applyVehicleAndCarView();
       initHydrographDragScrub();
