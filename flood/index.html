@@ -1707,20 +1707,14 @@
 
           <!-- Roadway Reference Lines (for TWL / 3-Day modes) -->
           <g id="svgRoadRefGroup">
-            <line x1="55" y1="41" x2="585" y2="41" stroke="rgba(255,255,255,0.06)" stroke-dasharray="2,2"/>
-            <text x="50" y="44" fill="#64748b" font-size="8.5" text-anchor="end" font-family="monospace">8.00'</text>
-
             <line id="svgLineImpassable" x1="55" y1="65" x2="585" y2="65" stroke="#ef4444" stroke-dasharray="3,3" stroke-width="1.2"/>
-            <text id="svgTextImpassable" x="50" y="68" fill="#f87171" font-size="9.5" text-anchor="end" font-family="monospace">7.91' Clearance Limit</text>
+            <text id="svgTextImpassable" x="582" y="62" fill="#f87171" font-size="9" font-weight="bold" text-anchor="end" font-family="monospace" paint-order="stroke" stroke="#0b1120" stroke-width="3">8.64' Car Limit</text>
 
-            <line id="svgLineCrown" x1="55" y1="96" x2="585" y2="96" stroke="#f97316" stroke-dasharray="3,3" stroke-width="1.4"/>
-            <text id="svgTextCrown" x="50" y="99" fill="#fb923c" font-size="10.5" font-weight="bold" text-anchor="end" font-family="monospace">7.42' Road Crown</text>
+            <line id="svgLineCrown" x1="55" y1="74" x2="585" y2="74" stroke="#f97316" stroke-dasharray="3,3" stroke-width="1.4"/>
+            <text id="svgTextCrown" x="582" y="74" fill="#fb923c" font-size="9.5" font-weight="bold" text-anchor="end" font-family="monospace" paint-order="stroke" stroke="#0b1120" stroke-width="3">8.15' Road Crown</text>
 
-            <line id="svgLineGutter" x1="55" y1="103" x2="585" y2="103" stroke="#06b6d4" stroke-dasharray="2,2" stroke-width="1.1"/>
-            <text id="svgTextGutter" x="50" y="106" fill="#22d3ee" font-size="10" font-weight="bold" text-anchor="end" font-family="monospace">7.15' Street Gutter</text>
-
-            <line x1="55" y1="200" x2="585" y2="200" stroke="rgba(255,255,255,0.08)"/>
-            <text x="50" y="203" fill="#64748b" font-size="8.5" text-anchor="end" font-family="monospace">5.00'</text>
+            <line id="svgLineGutter" x1="55" y1="84" x2="585" y2="84" stroke="#06b6d4" stroke-dasharray="2,2" stroke-width="1.1"/>
+            <text id="svgTextGutter" x="582" y="86" fill="#22d3ee" font-size="9" font-weight="bold" text-anchor="end" font-family="monospace" paint-order="stroke" stroke="#0b1120" stroke-width="3">7.95' Street Gutter</text>
           </g>
 
           <!-- Dynamic Grid Lines & Y-Axis Labels for Alternative Modes (Runoff / Surge) -->
@@ -1781,8 +1775,8 @@
           <!-- HIGH / LOW TIDE EXTREMES TABLE -->
       <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:14px; padding:14px; margin-top:14px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <span style="font-weight:700; font-size:0.86rem; color:#f8fafc;">📋 High &amp; Low Tide Cycle Forecast</span>
-          <span style="font-size:0.72rem; color:var(--text-muted);">Tap any row to scrub ⏱️</span>
+          <span style="font-weight:700; font-size:0.86rem; color:#f8fafc;">📋 High &amp; Low Tide Cycle Forecast (5-Day)</span>
+          <span style="font-size:0.72rem; color:var(--text-muted);">Tap 48h rows to scrub ⏱️</span>
         </div>
         <div id="tideExtremesList"></div>
       </div>
@@ -3885,7 +3879,7 @@
       const urlObsMonterey = 'https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?range=6&station=9413450&product=water_level&datum=NAVD&time_zone=lst_ldt&units=english&format=json';
       const urlPredMonterey = 'https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?date=latest&station=9413450&product=predictions&datum=NAVD&time_zone=lst_ldt&units=english&format=json';
       const urlPredGG = `https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=${yStr}&range=48&station=9414290&product=predictions&datum=NAVD&time_zone=lst_ldt&units=english&interval=6&format=json`;
-      const urlPredCM = `https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=${yStr}&range=72&station=9414863&product=predictions&datum=NAVD&time_zone=lst_ldt&units=english&interval=6&format=json`;
+      const urlPredCM = `https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=${yStr}&range=144&station=9414863&product=predictions&datum=NAVD&time_zone=lst_ldt&units=english&interval=6&format=json`;
       // Multi-site USGS query: Marin County creeks + Sacramento River at Freeport
       const urlUsgsMulti = 'https://waterservices.usgs.gov/nwis/iv/?format=json&sites=11460000,11447650,11459500,11460151,11460400,11460600&period=P2D&parameterCd=00060,00065';
       const urlOpenMeteo = 'https://api.open-meteo.com/v1/forecast?latitude=37.9408&longitude=-122.5349&hourly=precipitation,rain&current=precipitation,rain&past_days=2&forecast_days=2&timezone=America%2FLos_Angeles&precipitation_unit=inch';
@@ -4582,6 +4576,53 @@
           '</div>' +
         '</div>';
       });
+
+      // Extend out to 5 days ahead using predDataCache + background surge
+      if (typeof predDataCache !== 'undefined' && predDataCache && predDataCache.length > 10) {
+        const lastTimelineMs = tideTimeline[tideTimeline.length - 1].timeMs;
+        const fiveDayEndMs = Date.now() + 5 * 24 * 3600 * 1000;
+        const bgSurge = (isCoastWaveActive && liveCoastSurge >= 0.35)
+          ? Math.min(liveCoastSurge, liveSurge)
+          : Math.min(0.15, liveSurge);
+        const extOffset = parseFloat((bgSurge + (liveDeltaRunoffFt || 0) + 0.06).toFixed(2));
+
+        for (let j = 2; j < predDataCache.length - 2; j++) {
+          const tMs = parseLocalTimestampMs(predDataCache[j].t);
+          if (isNaN(tMs) || tMs <= lastTimelineMs + 30 * 60 * 1000 || tMs > fiveDayEndMs) continue;
+          const v0 = parseFloat(predDataCache[j - 1].v);
+          const v1 = parseFloat(predDataCache[j].v);
+          const v2 = parseFloat(predDataCache[j + 1].v);
+          const isHighExt = (v1 > v0 && v1 > v2 && v1 >= parseFloat(predDataCache[j - 2].v) && v1 >= parseFloat(predDataCache[j + 2].v));
+          const isLowExt = (v1 < v0 && v1 < v2 && v1 <= parseFloat(predDataCache[j - 2].v) && v1 <= parseFloat(predDataCache[j + 2].v));
+          if (!isHighExt && !isLowExt) continue;
+
+          const projTwl = parseFloat((v1 + extOffset).toFixed(2));
+          const dObj = new Date(tMs);
+          const dayLbl = dObj.toLocaleDateString('en-US', { weekday: 'short', month: 'numeric', day: 'numeric' });
+          const hr = dObj.getHours();
+          const mn = dObj.getMinutes();
+          const ampm = hr >= 12 ? 'PM' : 'AM';
+          const dispH = hr % 12 === 0 ? 12 : hr % 12;
+          const timeLbl = `${dispH}:${mn < 10 ? '0' : ''}${mn} ${ampm}`;
+
+          const isFlooding = isHighExt && (projTwl >= floodThresh);
+          const barBg = isFlooding ? 'rgba(245, 158, 11, 0.16)' : 'rgba(15, 23, 42, 0.35)';
+          const barBorder = isFlooding ? 'rgba(245, 158, 11, 0.4)' : 'rgba(255, 255, 255, 0.06)';
+          const color = isFlooding ? 'var(--amber)' : (isHighExt ? 'var(--cyan)' : '#94a3b8');
+          const arrow = isHighExt ? '▲' : '▼';
+          const warning = isFlooding ? ' ⚠️' : '';
+          html += '<div style="display:flex; justify-content:space-between; align-items:center; padding:9px 14px; background:' + barBg + '; border:1px solid ' + barBorder + '; border-radius:10px; margin-bottom:6px;">' +
+            '<div style="display:flex; align-items:center; gap:8px;">' +
+              '<span style="font-family:var(--mono); font-size:0.75rem; color:#94a3b8;">' + dayLbl + ' ' + timeLbl + '</span>' +
+              '<span style="color:' + color + '; font-size:0.75rem; font-weight:700;">' + arrow + ' ' + (isHighExt ? 'High Tide' : 'Low Tide') + '</span>' +
+            '</div>' +
+            '<div style="font-family:var(--mono); font-size:0.86rem; font-weight:700; color:' + color + ';">' +
+              projTwl.toFixed(2) + ' ft' + warning +
+            '</div>' +
+          '</div>';
+        }
+      }
+
       container.innerHTML = html || '<div style="color:var(--text-muted); font-size:0.75rem;">Computing tide cycles...</div>';
     }
     
@@ -6062,11 +6103,11 @@
       const yTop = 30;
 
       // Dynamic Y-axis scale based on graph mode:
-      // - 'twl': 5.0' to 8.2' (Total water level & road thresholds)
+      // - 'twl' / 'threeday': -2.5' to 10.0' (Full high-to-low tidal range + headroom above 8.64')
       // - 'surge': -0.5' to +2.0' (Bay surge vs Pacific coast Kelvin surge)
       // - 'runoff': 0.0' to 1.0' (Ross Creek cfs head & Sacramento Delta outflow)
-      let elevMin = 5.0;
-      let elevMax = 8.2;
+      let elevMin = -2.5;
+      let elevMax = 10.0;
       if (tideGraphMode === 'surge') {
         elevMin = -0.5;
         elevMax = 2.0;
@@ -6217,7 +6258,25 @@
       } else {
         // Mode 'twl' or 'threeday'
         if (roadGroup) roadGroup.style.display = 'inline';
-        if (dynGroup) dynGroup.innerHTML = '';
+        if (dynGroup) {
+          const twlTicks = [
+            { v: 10.0, lbl: "10.0'" },
+            { v: 8.0, lbl: "8.0'" },
+            { v: 6.0, lbl: "6.0'" },
+            { v: 4.0, lbl: "4.0'" },
+            { v: 2.0, lbl: "2.0'" },
+            { v: 0.0, lbl: "0.0' NAVD" },
+            { v: -2.0, lbl: "-2.0'" }
+          ];
+          dynGroup.innerHTML = twlTicks.map(t => {
+            const y = getY(t.v);
+            const isZero = t.v === 0;
+            return `
+              <line x1="55" y1="${y.toFixed(1)}" x2="585" y2="${y.toFixed(1)}" stroke="${isZero ? 'rgba(56,189,248,0.28)' : 'rgba(255,255,255,0.07)'}" stroke-dasharray="${isZero ? '4,4' : '2,2'}"/>
+              <text x="50" y="${(y + 3).toFixed(1)}" fill="${isZero ? '#38bdf8' : '#64748b'}" font-size="8.5" text-anchor="end" font-family="monospace">${t.lbl}</text>
+            `;
+          }).join('');
+        }
 
         if (leg1) { leg1.textContent = '━ Creek Tide'; leg1.style.color = '#38bdf8'; }
         if (leg2) { leg2.textContent = '╌ Street Lag'; leg2.style.color = '#f97316'; }
@@ -6231,6 +6290,11 @@
         const chartImpElev = chartCfg.crown + (activeVehicleClearance / 12);
         const chartImpY = getY(chartImpElev);
 
+        // Collision-free label Y positions (min 11px vertical separation)
+        const lblImpY = Math.max(24, chartImpY - 3);
+        const lblCrownY = Math.max(lblImpY + 11, chartCrownY - 2);
+        const lblGutterY = Math.max(lblCrownY + 11, chartGutterY + 9);
+
         const lineImp = document.getElementById('svgLineImpassable');
         const textImp = document.getElementById('svgTextImpassable');
         if (lineImp) {
@@ -6238,7 +6302,7 @@
           lineImp.setAttribute('y2', chartImpY.toFixed(1));
         }
         if (textImp) {
-          textImp.setAttribute('y', (chartImpY + 3).toFixed(1));
+          textImp.setAttribute('y', lblImpY.toFixed(1));
           textImp.textContent = `${chartImpElev.toFixed(2)}' ${chartVInfo.name.split(' /')[0]} Limit`;
         }
         
@@ -6249,7 +6313,7 @@
           lineCrown.setAttribute('y2', chartCrownY.toFixed(1));
         }
         if (textCrown) {
-          textCrown.setAttribute('y', (chartCrownY + 3).toFixed(1));
+          textCrown.setAttribute('y', lblCrownY.toFixed(1));
           textCrown.textContent = `${chartCfg.crown.toFixed(2)}' Road Crown`;
         }
         
@@ -6260,7 +6324,7 @@
           lineGutter.setAttribute('y2', chartGutterY.toFixed(1));
         }
         if (textGutter) {
-          textGutter.setAttribute('y', (chartGutterY + 3).toFixed(1));
+          textGutter.setAttribute('y', lblGutterY.toFixed(1));
           textGutter.textContent = `${(chartCfg.sagGutter || chartCfg.gutter).toFixed(2)}' Street Gutter`;
         }
 
@@ -6376,8 +6440,8 @@
       const yTop = 30;
 
       const pt = tideTimeline[currentScrubIdx];
-      let elevMin = 5.0;
-      let elevMax = 8.2;
+      let elevMin = -2.5;
+      let elevMax = 10.0;
       let valToPlot = pt.twl;
       let labelText = `${pt.dayLabel} ${pt.timeLabel} (${pt.twl.toFixed(2)}')`;
 
@@ -6449,7 +6513,7 @@
       applyHashTab();
       window.addEventListener('hashchange', applyHashTab);
       if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js?v=cwc-wet-v80').catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=cwc-wet-v81').catch(() => {});
       }
       applyVehicleAndCarView();
       initHydrographDragScrub();
