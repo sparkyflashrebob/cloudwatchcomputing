@@ -1451,7 +1451,7 @@
       <div class="metric-card">
         <div class="metric-meta">
           <span>Total Water Level</span>
-          <span id="tideTrendIcon">⬇️ FALLING</span>
+          <span id="tideTrendIcon">⏳ SYNCING...</span>
         </div>
         <div class="metric-val" id="valTWL">
           7.51 <span>ft NAVD88</span>
@@ -3940,30 +3940,36 @@
         // with +42min lag & 0.99 high-tide height ratio. During East Bay wind setup or harbor pileup, Richmond
         // overpredicts Corte Madera Creek. We calibrate Corte Madera Creek by constraining against San Quentin.
         let isDualCalibrated = false;
+        let richSurgeVal = null;
+        let ggSurgeVal = null;
+        if (respObsRichmond.data && respObsRichmond.data.length > 0 && predData.length > 0) {
+          const lastR = respObsRichmond.data[respObsRichmond.data.length - 1];
+          const matchR = predData.find(p => p.t === lastR.t) || predData[predData.length - 1];
+          const sR = parseFloat(lastR.v) - parseFloat(matchR.v);
+          if (!isNaN(sR)) richSurgeVal = sR;
+        }
+        if (respObsGG.data && respObsGG.data.length > 0 && ggPredData.length > 0) {
+          const lastG = respObsGG.data[respObsGG.data.length - 1];
+          const matchG = ggPredData.find(p => p.t === lastG.t) || ggPredData[ggPredData.length - 1];
+          const sG = parseFloat(lastG.v) - parseFloat(matchG.v);
+          if (!isNaN(sG)) ggSurgeVal = sG;
+        }
+
         if (respObsRichmond.data && respObsRichmond.data.length > 0) {
           obsData = synthesizeCorteMaderaObs(respObsRichmond.data, respObsGG.data || []);
           isDualCalibrated = true;
-          const latestObs = parseFloat(obsData[obsData.length - 1].v);
-          const latestTime = obsData[obsData.length - 1].t;
-          if (predData.length > 0) {
-            const match = predData.find(p => p.t === latestTime || p.t.slice(11, 16) === latestTime.slice(11, 16)) || predData[predData.length - 1];
-            const pVal = parseFloat(match.v);
-            const surge = latestObs - pVal;
-            if (!isNaN(surge)) {
-              liveSurge = parseFloat(surge.toFixed(2));
-            }
+          if (richSurgeVal !== null && ggSurgeVal !== null) {
+            // Bound Richmond East-Bay wind pileup to Golden Gate gateway surge + 0.04'
+            liveSurge = parseFloat((richSurgeVal > ggSurgeVal ? Math.min(richSurgeVal, ggSurgeVal + 0.04) : (0.70 * ggSurgeVal + 0.30 * richSurgeVal)).toFixed(2));
+          } else if (richSurgeVal !== null) {
+            liveSurge = parseFloat(richSurgeVal.toFixed(2));
+          } else if (ggSurgeVal !== null) {
+            liveSurge = parseFloat(ggSurgeVal.toFixed(2));
           }
         } else if (respObsGG.data && respObsGG.data.length > 0) {
           obsData = synthesizeCorteMaderaObs([], respObsGG.data);
-          const latestObs = parseFloat(obsData[obsData.length - 1].v);
-          const latestTime = obsData[obsData.length - 1].t;
-          if (ggPredData.length > 0) {
-            const match = ggPredData.find(p => p.t === latestTime || p.t.slice(11, 16) === latestTime.slice(11, 16)) || ggPredData[ggPredData.length - 1];
-            const pVal = parseFloat(match.v);
-            const surge = latestObs - pVal;
-            if (!isNaN(surge)) {
-              liveSurge = parseFloat(surge.toFixed(2));
-            }
+          if (ggSurgeVal !== null) {
+            liveSurge = parseFloat(ggSurgeVal.toFixed(2));
           }
         }
 
@@ -6558,7 +6564,7 @@
       applyHashTab();
       window.addEventListener('hashchange', applyHashTab);
       if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js?v=cwc-wet-v83').catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=cwc-wet-v84').catch(() => {});
       }
       applyVehicleAndCarView();
       initHydrographDragScrub();
