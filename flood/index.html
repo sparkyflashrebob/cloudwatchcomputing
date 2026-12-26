@@ -1425,7 +1425,7 @@
         </button>
         <button type="button" class="noaa-category-pill green" id="mitigationPillBtn" onclick="toggleMitigationMode()" title="Tap to toggle between Protected Berm thresholds and Unprotected Historical Baseline" style="cursor:pointer;">
           <span style="font-weight: 700;">🛡️ Berms Active:</span>
-          <span id="mitigationPillText">ON (~8.00'+)</span>
+          <span id="mitigationPillText">ON (8.25'+)</span>
         </button>
       </div>
       <div class="hero-title" id="heroTitle">Connecting to Real-Time Water Level Sensors...</div>
@@ -2807,20 +2807,20 @@
     const MITIGATION_PROFILES = {
       larkspur: {
         protected: {
-          crownBoundary: "Larkspur Plaza Dr center crown protected (~8.15' NAVD88) by marsh berm & Drain #1 Muscle Wall cofferdam",
-          gutterBoundary: "Marsh-edge flood berm & Creekside Dr Muscle Wall cofferdam block tidal backflow up to ~8.00' NAVD88",
+          crownBoundary: "Larkspur Plaza Dr center crown protected (~8.40' NAVD88) by marsh berm & Muscle Wall vault",
+          gutterBoundary: "Marsh-edge flood berm & Creekside Dr Muscle Wall vault block tidal backflow up to ~8.25' NAVD88",
           headwallSeep: 7.60,
-          sagGutter: 7.95,
-          gutter: 7.95,
-          crosswalk: 7.98,
-          creeksideApron: 8.00,
-          drain1: 8.00,
-          frontGutter: 8.00,
-          houseGutter: 8.00,
-          frontStall: 8.08,
-          walkwayBase: 8.12,
-          crown: 8.15,
-          priusSag: 8.64
+          sagGutter: 8.25,
+          gutter: 8.25,
+          crosswalk: 8.25,
+          creeksideApron: 8.25,
+          drain1: 8.25,
+          frontGutter: 8.25,
+          houseGutter: 8.25,
+          frontStall: 8.30,
+          walkwayBase: 8.35,
+          crown: 8.40,
+          priusSag: 8.89
         },
         unprotected: {
           crownBoundary: "Larkspur Plaza Dr center crown passable (7.42'); Creekside Dr intersection (7.28') & crosswalk (7.24') flooded",
@@ -2841,13 +2841,13 @@
       },
       larkspurnorth: {
         protected: {
-          crownBoundary: "Larkspur Plaza Dr north roadway protected (~8.10' NAVD88) by wetland restoration coir-log berm",
-          gutterBoundary: "Wetland restoration coir-log levee blocks lagoon spillover up to ~7.85' NAVD88",
-          crown: 8.10,
-          gutter: 7.85,
-          sagGutter: 7.85,
-          frontGutter: 7.95,
-          priusSag: 8.59
+          crownBoundary: "Larkspur Plaza Dr north roadway protected (~8.35' NAVD88) by wetland restoration coir-log berm",
+          gutterBoundary: "Wetland restoration coir-log levee blocks lagoon spillover up to ~8.20' NAVD88",
+          crown: 8.35,
+          gutter: 8.20,
+          sagGutter: 8.20,
+          frontGutter: 8.25,
+          priusSag: 8.84
         },
         unprotected: {
           crownBoundary: "Larkspur Plaza Dr north roadway center travel lane",
@@ -2873,18 +2873,18 @@
       if (typeof MARIN_MAP_HOTSPOTS !== 'undefined' && Array.isArray(MARIN_MAP_HOTSPOTS)) {
         const larkSpot = MARIN_MAP_HOTSPOTS.find(h => h.id === 'larkspur');
         if (larkSpot) {
-          larkSpot.crown = mitigationActive ? 8.15 : 7.42;
-          larkSpot.gutter = mitigationActive ? 7.95 : 7.15;
+          larkSpot.crown = mitigationActive ? 8.40 : 7.42;
+          larkSpot.gutter = mitigationActive ? 8.25 : 7.15;
           larkSpot.desc = mitigationActive
-            ? "Protected by continuous marsh-edge flood berm & Creekside Dr Muscle Wall cofferdam (Dec 2026). Tidal backflow blocked up to ~8.00' NAVD88."
+            ? "Protected by continuous marsh-edge flood berm & Creekside Dr Muscle Wall vault (Dec 2026). Tidal backflow blocked up to ~8.25' NAVD88."
             : "Concave road sag on Larkspur Plaza Dr at Creekside Dr. Gutters fill at 7.15', crosswalk at 7.24', Creekside Dr apron at 7.28'; center crown at 7.42' NAVD88.";
         }
         const northSpot = MARIN_MAP_HOTSPOTS.find(h => h.id === 'larkspurnorth');
         if (northSpot) {
-          northSpot.crown = mitigationActive ? 8.10 : 7.41;
-          northSpot.gutter = mitigationActive ? 7.85 : 7.10;
+          northSpot.crown = mitigationActive ? 8.35 : 7.41;
+          northSpot.gutter = mitigationActive ? 8.20 : 7.10;
           northSpot.desc = mitigationActive
-            ? "Protected by wetland restoration coir-log levee along lagoon bank (Dec 2026). Curb & grounds protected up to ~7.85'–8.10' NAVD88."
+            ? "Protected by wetland restoration coir-log levee along lagoon bank (Dec 2026). Curb & grounds protected up to ~8.20'–8.35' NAVD88."
             : "Frequent neighborhood tidal flooding hotspot. Low curb gutters surcharge at 7.10' NAVD88; roadway center breaches at 7.41' NAVD88.";
         }
       }
@@ -2893,7 +2893,7 @@
       const pillBtn = document.getElementById('mitigationPillBtn');
       const pillText = document.getElementById('mitigationPillText');
       if (pillBtn && pillText) {
-        pillText.textContent = mitigationActive ? "ON (~8.00'+)" : "OFF (Baseline)";
+        pillText.textContent = mitigationActive ? "ON (8.25'+)" : "OFF (Baseline)";
         pillBtn.className = mitigationActive ? "noaa-category-pill green" : "noaa-category-pill amber";
       }
       const toggleEl = document.getElementById('mitigationActiveToggle');
@@ -2906,15 +2906,15 @@
 
       // Update Settings Alert Threshold Labels
       const lblDrain1 = document.getElementById('lblAlertDrain1');
-      if (lblDrain1) lblDrain1.textContent = mitigationActive ? "⚠️ Berm Crest / Drain #1 Cofferdam Overtop (8.00')" : "⚠️ Drain #1 Surcharging & Gutter Flood (7.28')";
+      if (lblDrain1) lblDrain1.textContent = mitigationActive ? "⚠️ Berm Overtop / Vault Crest (8.25')" : "⚠️ Drain #1 Surcharging & Gutter Flood (7.28')";
       const lblCrownBreach = document.getElementById('lblAlertCrownBreach');
-      if (lblCrownBreach) lblCrownBreach.textContent = mitigationActive ? "⛔ Crosswalk Sag Travel Lane Breach (8.15')" : "⛔ Crosswalk Sag Travel Lane Breach (7.42')";
+      if (lblCrownBreach) lblCrownBreach.textContent = mitigationActive ? "⛔ Crosswalk Sag Travel Lane Breach (8.40')" : "⛔ Crosswalk Sag Travel Lane Breach (7.42')";
       const lblCrownClear = document.getElementById('lblAlertCrownClear');
-      if (lblCrownClear) lblCrownClear.textContent = mitigationActive ? "🚗 Travel Lane Re-opened & Clear (< 8.15')" : "🚗 Travel Lane Re-opened & Clear (< 7.42')";
+      if (lblCrownClear) lblCrownClear.textContent = mitigationActive ? "🚗 Travel Lane Re-opened & Clear (< 8.40')" : "🚗 Travel Lane Re-opened & Clear (< 7.42')";
       const lblEarlySeep = document.getElementById('lblAlertEarlySeep');
       if (lblEarlySeep) lblEarlySeep.textContent = mitigationActive ? "ℹ️ Early Heads-Up: Inlet Full / Minor Seam Leaks (7.60')" : "ℹ️ Early Heads-Up: Inlet Full / Sidewalk Seep (7.10')";
       const lblGutterClear = document.getElementById('lblAlertGutterClear');
-      if (lblGutterClear) lblGutterClear.textContent = mitigationActive ? "✅ Complete All-Clear: Gutters Fully Dry (≤ 7.95')" : "✅ Complete All-Clear: Gutters Fully Dry (≤ 7.15')";
+      if (lblGutterClear) lblGutterClear.textContent = mitigationActive ? "✅ Complete All-Clear: Gutters Fully Dry (≤ 8.25')" : "✅ Complete All-Clear: Gutters Fully Dry (≤ 7.15')";
     }
 
     function toggleMitigationMode(explicitState) {
@@ -3517,7 +3517,7 @@
         // - Unprotected baseline: slough tide spills onto Larkspur Plaza Dr at >= 7.28' dry, or 7.15' wet.
         // - Mitigation Berms Active (Dec 2026): marsh berm & Drain #1 Muscle Wall cofferdam block tidal backflow up to ~8.00'.
         const streetFloodThresh = mitigationActive
-          ? (isWetRunoff ? 7.95 : 8.00)
+          ? 8.25
           : (isWetRunoff ? 7.15 : 7.28);
 
         if (isRising) {
@@ -3532,7 +3532,7 @@
             if (cur.twl >= streetFloodThresh) {
               activePonding = Math.max(cur.twl, activePonding);
             } else if (hasGutterWater && activePonding > streetFloodThresh) {
-              const crownDrainRef = mitigationActive ? 8.15 : 7.42;
+              const crownDrainRef = mitigationActive ? 8.40 : 7.42;
               const drainRatePer10Min = (activePonding > crownDrainRef) ? 0.018 : 0.0025;
               activePonding = Math.max(cur.twl, activePonding - drainRatePer10Min);
               if (activePonding <= streetFloodThresh && cur.twl <= streetFloodThresh) {
@@ -4847,7 +4847,7 @@
       // Ground truth calibrated (Nov 10 & Nov 19 2026): Slough tide below 7.28' does not spill into street gutters in dry weather.
       // Surcharge begins at 7.28' (Drain 1 / Apron) during dry tides, or at 7.15' when stormwater runoff is locked behind tide flaps.
       const isWetStorm = (ptFlowCfs >= 100 || liveRain24hIn >= 0.25);
-      const dryGutterMin = mitigationActive ? 8.00 : 7.28;
+      const dryGutterMin = mitigationActive ? 8.25 : 7.28;
       const effectiveGutterThresh = isWetStorm ? gutterLowPoint : Math.max(gutterLowPoint, dryGutterMin);
       const effectiveGutterDepthIn = isRising
         ? ((twl >= effectiveGutterThresh) ? Math.max(0.2, (twl - effectiveGutterThresh) * 12) : 0.0)
@@ -6564,7 +6564,7 @@
       applyHashTab();
       window.addEventListener('hashchange', applyHashTab);
       if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js?v=cwc-wet-v84').catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=cwc-wet-v85').catch(() => {});
       }
       applyVehicleAndCarView();
       initHydrographDragScrub();
