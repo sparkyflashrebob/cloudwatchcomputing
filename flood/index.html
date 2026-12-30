@@ -6196,11 +6196,14 @@
     }
 
     function showAndroidSafeNotification(title, body, tag) {
+      if (navigator.vibrate) {
+        try { navigator.vibrate([400, 150, 400, 150, 400, 150, 800]); } catch(e) {}
+      }
       if (!('Notification' in window) || Notification.permission !== 'granted') return false;
       const opts = {
         body: body,
         icon: './icon-192.png',
-        vibrate: [300, 150, 300, 150, 600],
+        vibrate: [400, 150, 400, 150, 400, 150, 800],
         tag: tag || 'cwc-flood-alert',
         requireInteraction: true
       };
@@ -7106,7 +7109,7 @@
       applyHashTab();
       window.addEventListener('hashchange', applyHashTab);
       if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js?v=cwc-wet-v89').catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=cwc-wet-v90').catch(() => {});
       }
       applyVehicleAndCarView();
       initHydrographDragScrub();
