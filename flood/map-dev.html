@@ -845,6 +845,132 @@
             "desc": "Open Pacific ocean shoreline and beach access road at Dillon Beach.",
             "crownNavd": 12.23,
             "gutterNavd": 10.0
+      },
+      {
+            "id": "onerain_16813",
+            "city": "Fairfax",
+            "name": "Sunnyside Drain Inlet (OneRain #16813)",
+            "shortName": "Sunnyside Drain",
+            "lat": 38.002021,
+            "lon": -122.610171,
+            "type": "onerain",
+            "onerainId": "16813",
+            "sensorType": "Stage at Inlet to Drain",
+            "desc": "Upstream Fairfax headwaters drain inlet feeding Corte Madera Creek.",
+            "crownNavd": 100.0,
+            "gutterNavd": 99.0
+      },
+      {
+            "id": "onerain_16799",
+            "city": "Fairfax",
+            "name": "Fairfax - Sunnyside (OneRain #16799)",
+            "shortName": "Fairfax Sunnyside",
+            "lat": 38.001847,
+            "lon": -122.611058,
+            "type": "onerain",
+            "onerainId": "16799",
+            "sensorType": "Rain & Stage",
+            "desc": "Upper Fairfax rain and creek stage gauge.",
+            "crownNavd": 100.0,
+            "gutterNavd": 99.0
+      },
+      {
+            "id": "onerain_16806",
+            "city": "Fairfax",
+            "name": "Fairfax - FS 21 (OneRain #16806)",
+            "shortName": "Fairfax FS 21",
+            "lat": 37.985315,
+            "lon": -122.590701,
+            "type": "onerain",
+            "onerainId": "16806",
+            "sensorType": "Full Weather + Creek Cam",
+            "camUrl": "https://www.twitch.tv/fairfaxcreekcam",
+            "desc": "Fairfax Fire Station 21 full weather & creek gauge with live Twitch creek camera.",
+            "crownNavd": 100.0,
+            "gutterNavd": 99.0
+      },
+      {
+            "id": "onerain_16802",
+            "city": "San Anselmo",
+            "name": "Sleepy Hollow - FS 20 (OneRain #16802)",
+            "shortName": "Sleepy Hollow FS 20",
+            "lat": 37.991977,
+            "lon": -122.576068,
+            "type": "onerain",
+            "onerainId": "16802",
+            "sensorType": "Full Weather",
+            "desc": "Sleepy Hollow Fire Station 20 tributary rain & weather station.",
+            "crownNavd": 100.0,
+            "gutterNavd": 99.0
+      },
+      {
+            "id": "onerain_16807",
+            "city": "San Anselmo",
+            "name": "San Anselmo - FS 19 (OneRain #16807)",
+            "shortName": "San Anselmo FS 19",
+            "lat": 37.976583,
+            "lon": -122.563608,
+            "type": "onerain",
+            "onerainId": "16807",
+            "sensorType": "Full Weather + Creek Cam",
+            "camUrl": "https://video.nest.com/embedded/live/NTDJd0juGg?autoplay=1",
+            "desc": "Downtown San Anselmo Fire Station 19 creek gauge with live Nest creek camera.",
+            "crownNavd": 100.0,
+            "gutterNavd": 99.0
+      },
+      {
+            "id": "usgs_11460000",
+            "city": "Ross",
+            "name": "Corte Madera Creek at Ross (USGS 11460000)",
+            "shortName": "Ross Creek (11460000)",
+            "lat": 37.963207,
+            "lon": -122.556970,
+            "type": "usgsCreek",
+            "usgsId": "11460000",
+            "onerainId": "1551",
+            "desc": "Primary upstream Corte Madera Creek gauge. Action: 15', Minor: 17', Moderate: 20', Major: 23'.",
+            "crownNavd": 17.0,
+            "gutterNavd": 15.0
+      },
+      {
+            "id": "onerain_1555",
+            "city": "Kentfield",
+            "name": "Kentfield Rain Gauge (OneRain #1555)",
+            "shortName": "Kentfield Rain",
+            "lat": 37.956143,
+            "lon": -122.547665,
+            "type": "onerain",
+            "onerainId": "1555",
+            "sensorType": "Rain Gauge",
+            "desc": "Kentfield rainfall intensity gauge along Corte Madera Creek corridor.",
+            "crownNavd": 100.0,
+            "gutterNavd": 99.0
+      },
+      {
+            "id": "onerain_16812",
+            "city": "Greenbrae / Larkspur",
+            "name": "Bon Air Bridge Tide (OneRain #16812)",
+            "shortName": "Bon Air Bridge",
+            "lat": 37.944811,
+            "lon": -122.538363,
+            "type": "onerain",
+            "onerainId": "16812",
+            "sensorType": "Radar Stage",
+            "desc": "Marin OneRain radar stage gauge at Bon Air Bridge.",
+            "crownNavd": 100.0,
+            "gutterNavd": 99.0
+      },
+      {
+            "id": "sanrafael_lincoln",
+            "city": "San Rafael",
+            "name": "San Rafael / Lincoln Ave Runoff Corridor",
+            "shortName": "Lincoln Ave Runoff",
+            "lat": 37.969343,
+            "lon": -122.532672,
+            "type": "runoff",
+            "desc": "Flash stormwater runoff & culvert overflow corridor (Elev 15.74' NAVD88). Triggered by torrential rain >= 0.25 in/hr.",
+            "crownNavd": 15.74,
+            "gutterNavd": 15.24
       }
 ];
 
@@ -1043,6 +1169,19 @@
       setTimeout(() => { if (devMapInstance) devMapInstance.invalidateSize(); }, 1200);
     }
 function generateMarkerHtml(site, navd, mllw) {
+      if (site.type === 'onerain' || site.type === 'usgsCreek' || site.type === 'runoff') {
+        const icon = site.type === 'usgsCreek' ? '🏞️' : (site.type === 'runoff' ? '🌧️' : '📡');
+        const label = site.type === 'usgsCreek' ? 'USGS 11460000' : (site.type === 'runoff' ? "Elev 15.74' Runoff" : `OneRain #${site.onerainId}`);
+        return `
+          <div class="custom-marker-wrap">
+            <div class="custom-marker-badge green">
+              <b>${site.shortName}</b>: ${label}
+            </div>
+            <div class="custom-marker-pin green">${icon}</div>
+          </div>
+        `;
+      }
+
       let statusClass = 'green';
       let statusIcon = '✓';
       let tagText = '';
@@ -1080,6 +1219,19 @@ function generateMarkerHtml(site, navd, mllw) {
     }
 
     function generatePopupHtml(site, navd, mllw) {
+      if (site.type === 'onerain' || site.type === 'usgsCreek' || site.type === 'runoff') {
+        const oneRainLink = site.onerainId ? `<a href="https://marin.onerain.com/site/?site_id=${site.onerainId}&idiom=www_marincounty" target="_blank" rel="noopener" style="color:#38bdf8; font-weight:700; text-decoration:none;">Open OneRain #${site.onerainId} ↗</a>` : '';
+        const camLink = site.camUrl ? `<a href="${site.camUrl}" target="_blank" rel="noopener" style="color:#c084fc; font-weight:700; text-decoration:none;">📹 Live Cam ↗</a>` : '';
+        const usgsLink = site.usgsId ? `<a href="https://waterdata.usgs.gov/monitoring-location/${site.usgsId}/" target="_blank" rel="noopener" style="color:#38bdf8; font-weight:700; text-decoration:none;">USGS ${site.usgsId} ↗</a>` : '';
+        return `
+          <div style="font-family:var(--font); padding:4px; max-width:260px;">
+            <div style="font-weight:800; font-size:0.92rem; color:var(--cyan); margin-bottom:4px;">${site.name}</div>
+            <div style="font-size:0.74rem; color:var(--text-muted); line-height:1.4; margin-bottom:8px;">${site.desc}</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; font-size:0.74rem;">${usgsLink} ${oneRainLink} ${camLink}</div>
+          </div>
+        `;
+      }
+
       const crownMllw = (site.crownNavd + 0.09).toFixed(2);
       const gutterMllw = (site.gutterNavd + 0.09).toFixed(2);
       const crownDiffIn = ((navd - site.crownNavd) * 12).toFixed(1);

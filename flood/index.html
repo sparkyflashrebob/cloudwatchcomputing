@@ -1396,6 +1396,9 @@
       <button type="button" class="app-tab-btn" data-tab="tide" onclick="switchAppTab('tide')">
         <span>🌊</span> <span>Tide</span>
       </button>
+      <button type="button" class="app-tab-btn" data-tab="creeks" onclick="switchAppTab('creeks')">
+        <span>🏞️</span> <span>Creeks</span>
+      </button>
       <button type="button" class="app-tab-btn" data-tab="map" onclick="switchAppTab('map')">
         <span>🗺️</span> <span>Map</span>
       </button>
@@ -2054,6 +2057,89 @@
       </div>
     </section>
     </div><!-- END TAB 4 (CAR VIEW) -->
+
+    <!-- TAB 5: CREEKS & RUNOFF -->
+    <div class="app-tab-page" id="tabContentCreeks" style="display: none;">
+      <div class="card" style="margin-bottom: 16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <div>
+            <h2 style="margin:0; font-size:1.1rem; color:#f8fafc;">🏞️ Corte Madera Creek Upstream Cascade</h2>
+            <div style="font-size:0.78rem; color:#94a3b8; margin-top:2px;">Upstream Fairfax &amp; San Anselmo tributaries feeding Ross (USGS 11460000) &amp; Larkspur Creek</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a href="https://marin.onerain.com/map/?zoom=14&lat=37.982529543305105&lon=-122.58401400000001&sensor_class=20&view=14a17c20-ec50-47b1-9a73-db385a93858b&show_thresholds=true&opacity=0.6" target="_blank" rel="noopener" style="font-size:0.75rem; font-weight:700; color:#38bdf8; text-decoration:none; background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.35); padding:6px 10px; border-radius:8px;">🌊 OneRain Creek Map ↗</a>
+            <a href="https://www.sananselmo.gov/538/Creek-Camera-and-Flood-Gauge" target="_blank" rel="noopener" style="font-size:0.75rem; font-weight:700; color:#a78bfa; text-decoration:none; background:rgba(167,139,250,0.12); border:1px solid rgba(167,139,250,0.35); padding:6px 10px; border-radius:8px;">📹 Creek Cams ↗</a>
+          </div>
+        </div>
+
+        <!-- Live Ross USGS 11460000 Hero -->
+        <div id="creekRossHeroCard" style="background:rgba(15,23,42,0.75); border:1px solid rgba(56,189,248,0.28); border-radius:10px; padding:12px 14px; margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <div style="font-size:0.72rem; color:#94a3b8; text-transform:uppercase; letter-spacing:0.04em;">Primary Upstream Gauge · USGS 11460000 (CMDC1)</div>
+              <div style="font-size:1rem; font-weight:800; color:#f8fafc; margin-top:2px;">Corte Madera Creek at Ross</div>
+            </div>
+            <div style="text-align:right;">
+              <span id="creekRossStageBadge" style="font-size:1.35rem; font-weight:900; color:#38bdf8;">--.-- ft</span>
+              <span id="creekRossFlowBadge" style="font-size:0.82rem; color:#cbd5e1; margin-left:8px;">(-- cfs)</span>
+              <div id="creekRossStatusText" style="font-size:0.74rem; font-weight:700; color:#4ade80; margin-top:2px;">Loading live USGS telemetry...</div>
+            </div>
+          </div>
+          <!-- Flood Stage Bar -->
+          <div style="margin-top:10px;">
+            <div style="height:8px; background:rgba(30,41,59,0.9); border-radius:999px; overflow:hidden; position:relative; border:1px solid rgba(148,163,184,0.2);">
+              <div id="creekRossStageBar" style="height:100%; width:0%; background:linear-gradient(90deg, #22c55e 0%, #eab308 65%, #f97316 80%, #ef4444 100%); transition:width 0.4s ease;"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:0.68rem; color:#94a3b8; margin-top:4px;">
+              <span>0'</span>
+              <span>Action: 15.0'</span>
+              <span>Minor: 17.0'</span>
+              <span>Moderate: 20.0'</span>
+              <span>Major: 23.0'</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upstream-to-Downstream OneRain & Cam Cascade -->
+        <div id="creekCascadeList" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px;"></div>
+      </div>
+
+      <!-- San Rafael / Lincoln Ave Runoff Corridor -->
+      <div class="card" style="margin-bottom: 16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <div>
+            <h2 style="margin:0; font-size:1.05rem; color:#f8fafc;">🌧️ San Rafael / Lincoln Ave Runoff Corridor</h2>
+            <div style="font-size:0.76rem; color:#94a3b8; margin-top:2px;">Flash stormwater runoff &amp; culvert overflow watch (37.96934, -122.53267 · Elev 15.74' NAVD88)</div>
+          </div>
+          <span id="creekRunoffBadge" style="font-size:0.75rem; font-weight:800; padding:4px 10px; border-radius:999px; background:rgba(34,197,94,0.15); color:#4ade80; border:1px solid rgba(34,197,94,0.35);">Monitoring</span>
+        </div>
+        <div id="creekRunoffBody" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px;">
+          <div style="background:rgba(15,23,42,0.65); border:1px solid rgba(148,163,184,0.18); border-radius:8px; padding:10px;">
+            <div style="font-size:0.7rem; color:#94a3b8;">Live Rain Rate</div>
+            <div id="creekRainRateVal" style="font-size:1.15rem; font-weight:800; color:#38bdf8; margin-top:2px;">--.-- in/hr</div>
+          </div>
+          <div style="background:rgba(15,23,42,0.65); border:1px solid rgba(148,163,184,0.18); border-radius:8px; padding:10px;">
+            <div style="font-size:0.7rem; color:#94a3b8;">6-Hour Rain Total</div>
+            <div id="creekRain6hVal" style="font-size:1.15rem; font-weight:800; color:#e2e8f0; margin-top:2px;">--.-- in</div>
+          </div>
+          <div style="background:rgba(15,23,42,0.65); border:1px solid rgba(148,163,184,0.18); border-radius:8px; padding:10px;">
+            <div style="font-size:0.7rem; color:#94a3b8;">24-Hour Rain Total</div>
+            <div id="creekRain24hVal" style="font-size:1.15rem; font-weight:800; color:#e2e8f0; margin-top:2px;">--.-- in</div>
+          </div>
+          <div style="background:rgba(15,23,42,0.65); border:1px solid rgba(148,163,184,0.18); border-radius:8px; padding:10px;">
+            <div style="font-size:0.7rem; color:#94a3b8;">Runoff Trigger Threshold</div>
+            <div style="font-size:0.84rem; font-weight:700; color:#fbbf24; margin-top:4px;">&ge; 0.25 in/hr or &ge; 0.75 in/6h</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Other Marin County USGS Creek Gauges -->
+      <div class="card">
+        <h2 style="margin:0 0 4px 0; font-size:1.05rem; color:#f8fafc;">📊 Other Marin County USGS Creek Gauges</h2>
+        <div style="font-size:0.76rem; color:#94a3b8; margin-bottom:12px;">Live non-tidal stream gauges across Marin County (no tidal stations duplicated here)</div>
+        <div id="creekOtherUsgsGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px;"></div>
+      </div>
+    </div><!-- END TAB 5 (CREEKS & RUNOFF) -->
 
   </div>
 
@@ -3714,6 +3800,7 @@
           nextHighTideObj = findNextHighTide(tideTimeline);
           renderSvgHydrograph();
           renderTideExtremes();
+          renderCreeksTab();
           updateUI();
         }
       } catch (err) {
@@ -4101,6 +4188,7 @@
       renderSvgHydrograph();
       updateUI();
       renderTideExtremes();
+      renderCreeksTab();
 
       const sbText = document.getElementById('statusBadgeText');
       if (sbText && sbText.textContent.includes('SYNCING')) {
@@ -4482,6 +4570,8 @@
         updateUI();
         renderSvgHydrograph();
         renderTideExtremes();
+      } else if (tabId === 'creeks') {
+        renderCreeksTab();
       } else if (tabId === 'map') {
         if (!floodMapInstance) {
           initFloodMap();
@@ -5697,6 +5787,136 @@
             "approachLabel": "Pacific High-Tide Swell Line",
             "type": "beach",
             "desc": "Open Pacific ocean shoreline and beach access road at Dillon Beach."
+      },
+      {
+            "id": "onerain_16813",
+            "city": "Fairfax",
+            "name": "Sunnyside Drain Inlet (OneRain #16813)",
+            "shortName": "Sunnyside Drain",
+            "lat": 38.002021,
+            "lon": -122.610171,
+            "crown": 100.0,
+            "gutter": 99.0,
+            "type": "onerain",
+            "onerainId": "16813",
+            "sensorType": "Stage at Inlet to Drain",
+            "desc": "Upstream Fairfax headwaters drain inlet feeding Corte Madera Creek."
+      },
+      {
+            "id": "onerain_16799",
+            "city": "Fairfax",
+            "name": "Fairfax - Sunnyside (OneRain #16799)",
+            "shortName": "Fairfax Sunnyside",
+            "lat": 38.001847,
+            "lon": -122.611058,
+            "crown": 100.0,
+            "gutter": 99.0,
+            "type": "onerain",
+            "onerainId": "16799",
+            "sensorType": "Rain & Stage",
+            "desc": "Upper Fairfax rain and creek stage gauge."
+      },
+      {
+            "id": "onerain_16806",
+            "city": "Fairfax",
+            "name": "Fairfax - FS 21 (OneRain #16806)",
+            "shortName": "Fairfax FS 21",
+            "lat": 37.985315,
+            "lon": -122.590701,
+            "crown": 100.0,
+            "gutter": 99.0,
+            "type": "onerain",
+            "onerainId": "16806",
+            "sensorType": "Full Weather + Creek Cam",
+            "camUrl": "https://www.twitch.tv/fairfaxcreekcam",
+            "desc": "Fairfax Fire Station 21 full weather & creek gauge with live Twitch creek camera."
+      },
+      {
+            "id": "onerain_16802",
+            "city": "San Anselmo",
+            "name": "Sleepy Hollow - FS 20 (OneRain #16802)",
+            "shortName": "Sleepy Hollow FS 20",
+            "lat": 37.991977,
+            "lon": -122.576068,
+            "crown": 100.0,
+            "gutter": 99.0,
+            "type": "onerain",
+            "onerainId": "16802",
+            "sensorType": "Full Weather",
+            "desc": "Sleepy Hollow Fire Station 20 tributary rain & weather station."
+      },
+      {
+            "id": "onerain_16807",
+            "city": "San Anselmo",
+            "name": "San Anselmo - FS 19 (OneRain #16807)",
+            "shortName": "San Anselmo FS 19",
+            "lat": 37.976583,
+            "lon": -122.563608,
+            "crown": 100.0,
+            "gutter": 99.0,
+            "type": "onerain",
+            "onerainId": "16807",
+            "sensorType": "Full Weather + Creek Cam",
+            "camUrl": "https://video.nest.com/embedded/live/NTDJd0juGg?autoplay=1",
+            "desc": "Downtown San Anselmo Fire Station 19 creek gauge with live Nest creek camera."
+      },
+      {
+            "id": "usgs_11460000",
+            "city": "Ross",
+            "name": "Corte Madera Creek at Ross (USGS 11460000)",
+            "shortName": "Ross Creek (11460000)",
+            "lat": 37.963207,
+            "lon": -122.556970,
+            "crown": 17.0,
+            "gutter": 15.0,
+            "actionFt": 15.0,
+            "minorFt": 17.0,
+            "moderateFt": 20.0,
+            "majorFt": 23.0,
+            "type": "usgsCreek",
+            "usgsId": "11460000",
+            "onerainId": "1551",
+            "desc": "Primary upstream Corte Madera Creek gauge. Action: 15', Minor: 17', Moderate: 20', Major: 23'."
+      },
+      {
+            "id": "onerain_1555",
+            "city": "Kentfield",
+            "name": "Kentfield Rain Gauge (OneRain #1555)",
+            "shortName": "Kentfield Rain",
+            "lat": 37.956143,
+            "lon": -122.547665,
+            "crown": 100.0,
+            "gutter": 99.0,
+            "type": "onerain",
+            "onerainId": "1555",
+            "sensorType": "Rain Gauge",
+            "desc": "Kentfield rainfall intensity gauge along Corte Madera Creek corridor."
+      },
+      {
+            "id": "onerain_16812",
+            "city": "Greenbrae / Larkspur",
+            "name": "Bon Air Bridge Tide (OneRain #16812)",
+            "shortName": "Bon Air Bridge",
+            "lat": 37.944811,
+            "lon": -122.538363,
+            "crown": 100.0,
+            "gutter": 99.0,
+            "type": "onerain",
+            "onerainId": "16812",
+            "sensorType": "Radar Stage",
+            "desc": "Marin OneRain radar stage gauge at Bon Air Bridge."
+      },
+      {
+            "id": "sanrafael_lincoln",
+            "city": "San Rafael",
+            "name": "San Rafael / Lincoln Ave Runoff Corridor",
+            "shortName": "Lincoln Ave Runoff",
+            "lat": 37.969343,
+            "lon": -122.532672,
+            "crown": 15.74,
+            "gutter": 15.24,
+            "type": "runoff",
+            "desc": "Flash stormwater runoff & culvert overflow corridor (Elev 15.74' NAVD88). Triggered by torrential rain >= 0.25 in/hr."
       }
 ];
 
@@ -5829,7 +6049,233 @@
       }, 400);
     }
 
+    const CORTE_MADERA_CASCADE = [
+      { id: '16813', name: 'Sunnyside Drain Inlet', city: 'Fairfax', role: 'Stage at Inlet to Drain', order: 1 },
+      { id: '16799', name: 'Fairfax - Sunnyside', city: 'Fairfax', role: 'Rain & Stage', order: 2 },
+      { id: '16806', name: 'Fairfax - FS 21', city: 'Fairfax', role: 'Full Weather + Creek Cam', order: 3, camUrl: 'https://www.twitch.tv/fairfaxcreekcam', camLabel: 'Fairfax Creek Cam' },
+      { id: '16802', name: 'Sleepy Hollow - FS 20', city: 'San Anselmo', role: 'Full Weather', order: 4 },
+      { id: '16807', name: 'San Anselmo - FS 19', city: 'San Anselmo', role: 'Full Weather + Creek Cam', order: 5, camUrl: 'https://video.nest.com/embedded/live/NTDJd0juGg?autoplay=1', camLabel: 'San Anselmo Cam' },
+      { id: '1551', name: 'Ross, Corte Madera Creek', city: 'Ross', role: 'USGS 11460000 / CMDC1', order: 6, usgsId: '11460000' },
+      { id: '1555', name: 'Kentfield', city: 'Kentfield', role: 'Rain Gauge', order: 7 },
+      { id: '16812', name: 'Bon Air Bridge Tide', city: 'Greenbrae / Larkspur', role: 'Radar Stage', order: 8 }
+    ];
+
+    function renderCreeksTab() {
+      // 1. Live Ross USGS 11460000 Hero
+      const rossLive = (typeof usgsSitesLive !== 'undefined' && usgsSitesLive['11460000']) ? usgsSitesLive['11460000'] : null;
+      const rossStage = (rossLive && rossLive.stage !== null && !isNaN(rossLive.stage)) ? rossLive.stage : (typeof liveCreekStageFt === 'number' ? liveCreekStageFt : null);
+      const rossCfs = (rossLive && rossLive.cfs !== null && !isNaN(rossLive.cfs)) ? rossLive.cfs : (typeof liveCreekFlowCfs === 'number' ? liveCreekFlowCfs : null);
+
+      const stageBadge = document.getElementById('creekRossStageBadge');
+      const flowBadge = document.getElementById('creekRossFlowBadge');
+      const statusEl = document.getElementById('creekRossStatusText');
+      const barEl = document.getElementById('creekRossStageBar');
+
+      if (stageBadge && flowBadge && statusEl && barEl) {
+        if (rossStage !== null) {
+          stageBadge.textContent = `${rossStage.toFixed(2)} ft`;
+          flowBadge.textContent = rossCfs !== null ? `(${Math.round(rossCfs).toLocaleString()} cfs)` : '';
+          const pct = Math.min(100, Math.max(0, (rossStage / 23.0) * 100));
+          barEl.style.width = pct.toFixed(1) + '%';
+
+          if (rossStage >= 23.0) {
+            stageBadge.style.color = '#ef4444';
+            statusEl.style.color = '#f87171';
+            statusEl.textContent = '🚨 MAJOR FLOOD STAGE (>= 23.0 ft)';
+          } else if (rossStage >= 20.0) {
+            stageBadge.style.color = '#f97316';
+            statusEl.style.color = '#fb923c';
+            statusEl.textContent = '🚨 MODERATE FLOOD STAGE (>= 20.0 ft)';
+          } else if (rossStage >= 17.0) {
+            stageBadge.style.color = '#f59e0b';
+            statusEl.style.color = '#fbbf24';
+            statusEl.textContent = '⚠️ MINOR FLOOD STAGE (>= 17.0 ft)';
+          } else if (rossStage >= 15.0) {
+            stageBadge.style.color = '#eab308';
+            statusEl.style.color = '#fde047';
+            statusEl.textContent = '⚠️ ACTION / BANKFULL STAGE (>= 15.0 ft)';
+          } else {
+            stageBadge.style.color = '#38bdf8';
+            statusEl.style.color = '#4ade80';
+            statusEl.textContent = `🟢 Normal Flow (${(15.0 - rossStage).toFixed(2)} ft below Action Stage)`;
+          }
+        } else {
+          stageBadge.textContent = '--.-- ft';
+          flowBadge.textContent = '';
+          statusEl.textContent = 'Waiting for USGS telemetry...';
+        }
+      }
+
+      // 2. Cascade Cards
+      const cascadeEl = document.getElementById('creekCascadeList');
+      if (cascadeEl) {
+        cascadeEl.innerHTML = CORTE_MADERA_CASCADE.map(st => {
+          const oneRainUrl = `https://marin.onerain.com/site/?site_id=${st.id}&idiom=www_marincounty`;
+          let liveLine = `<span style="font-size:0.72rem; color:#94a3b8;">OneRain Site #${st.id}</span>`;
+          if (st.usgsId && rossStage !== null) {
+            liveLine = `<span style="font-size:0.75rem; font-weight:800; color:#38bdf8;">Live: ${rossStage.toFixed(2)}' (${rossCfs !== null ? Math.round(rossCfs).toLocaleString() + ' cfs' : '--'})</span>`;
+          }
+          const camBtn = st.camUrl
+            ? `<a href="${st.camUrl}" target="_blank" rel="noopener" style="font-size:0.7rem; font-weight:700; color:#c084fc; text-decoration:none; background:rgba(192,132,252,0.12); border:1px solid rgba(192,132,252,0.3); padding:3px 7px; border-radius:6px;">📹 ${st.camLabel} ↗</a>`
+            : '';
+          return `
+            <div style="background:rgba(15,23,42,0.65); border:1px solid rgba(148,163,184,0.18); border-radius:10px; padding:10px 12px; display:flex; flex-direction:column; justify-content:space-between; gap:8px;">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                  <span style="font-size:0.68rem; font-weight:700; color:#38bdf8; text-transform:uppercase;">#${st.order} · ${st.city}</span>
+                  ${liveLine}
+                </div>
+                <div style="font-size:0.9rem; font-weight:800; color:#f8fafc; margin-top:2px;">${st.name}</div>
+                <div style="font-size:0.74rem; color:#94a3b8; margin-top:2px;">${st.role}</div>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                <a href="${oneRainUrl}" target="_blank" rel="noopener" style="font-size:0.7rem; font-weight:700; color:#38bdf8; text-decoration:none; background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.3); padding:3px 8px; border-radius:6px;">Open OneRain ↗</a>
+                ${camBtn}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 3. San Rafael Runoff Corridor
+      const rRate = (typeof liveRainRateInHr === 'number' && !isNaN(liveRainRateInHr)) ? liveRainRateInHr : 0.0;
+      const r6h = (typeof liveRain6hIn === 'number' && !isNaN(liveRain6hIn)) ? liveRain6hIn : 0.0;
+      const r24h = (typeof liveRain24hIn === 'number' && !isNaN(liveRain24hIn)) ? liveRain24hIn : 0.0;
+      const rateEl = document.getElementById('creekRainRateVal');
+      const r6El = document.getElementById('creekRain6hVal');
+      const r24El = document.getElementById('creekRain24hVal');
+      const runoffBadge = document.getElementById('creekRunoffBadge');
+      if (rateEl) rateEl.textContent = `${rRate.toFixed(2)} in/hr`;
+      if (r6El) r6El.textContent = `${r6h.toFixed(2)} in`;
+      if (r24El) r24El.textContent = `${r24h.toFixed(2)} in`;
+      if (runoffBadge) {
+        if (rRate >= 0.25 || r6h >= 0.75) {
+          runoffBadge.textContent = '🔴 Torrential Runoff Alert';
+          runoffBadge.style.background = 'rgba(239,68,68,0.18)';
+          runoffBadge.style.color = '#f87171';
+          runoffBadge.style.borderColor = 'rgba(239,68,68,0.45)';
+        } else if (rRate >= 0.10 || r6h >= 0.30) {
+          runoffBadge.textContent = '🟡 Wet / Runoff Watch';
+          runoffBadge.style.background = 'rgba(245,158,11,0.18)';
+          runoffBadge.style.color = '#fbbf24';
+          runoffBadge.style.borderColor = 'rgba(245,158,11,0.45)';
+        } else {
+          runoffBadge.textContent = '🟢 Clear / Low Runoff';
+          runoffBadge.style.background = 'rgba(34,197,94,0.15)';
+          runoffBadge.style.color = '#4ade80';
+          runoffBadge.style.borderColor = 'rgba(34,197,94,0.35)';
+        }
+      }
+
+      // 4. Other Marin USGS Creek Gauges
+      const otherEl = document.getElementById('creekOtherUsgsGrid');
+      if (otherEl) {
+        const otherGauges = [
+          { id: '11459500', name: 'Novato Creek at Novato', city: 'Novato' },
+          { id: '11460151', name: 'Arroyo Corte Madera del Presidio', city: 'Mill Valley' },
+          { id: '11460400', name: 'Lagunitas Creek at SP Taylor', city: 'Lagunitas / Tocaloma' },
+          { id: '11460600', name: 'Lagunitas Creek near Pt. Reyes', city: 'Point Reyes Station' }
+        ];
+        otherEl.innerHTML = otherGauges.map(g => {
+          const live = (typeof usgsSitesLive !== 'undefined' && usgsSitesLive[g.id]) ? usgsSitesLive[g.id] : null;
+          const stg = (live && live.stage !== null && !isNaN(live.stage)) ? `${live.stage.toFixed(2)} ft` : '--.-- ft';
+          const cfs = (live && live.cfs !== null && !isNaN(live.cfs)) ? `${Math.round(live.cfs).toLocaleString()} cfs` : '-- cfs';
+          return `
+            <div style="background:rgba(15,23,42,0.65); border:1px solid rgba(148,163,184,0.18); border-radius:10px; padding:10px 12px;">
+              <div style="font-size:0.68rem; font-weight:700; color:#94a3b8; text-transform:uppercase;">${g.city} · USGS ${g.id}</div>
+              <div style="font-size:0.86rem; font-weight:800; color:#f8fafc; margin:2px 0 6px;">${g.name}</div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:1rem; font-weight:800; color:#38bdf8;">${stg} <span style="font-size:0.75rem; font-weight:600; color:#cbd5e1;">(${cfs})</span></span>
+                <a href="https://waterdata.usgs.gov/monitoring-location/${g.id}/" target="_blank" rel="noopener" style="font-size:0.68rem; color:#38bdf8; text-decoration:none;">USGS ↗</a>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
     function generateMapPinHtml(site, twl) {
+      if (site.type === 'usgsCreek') {
+        const live = (typeof usgsSitesLive !== 'undefined' && usgsSitesLive[site.usgsId]) ? usgsSitesLive[site.usgsId] : null;
+        const stg = (live && live.stage !== null && !isNaN(live.stage)) ? live.stage : (typeof liveCreekStageFt === 'number' ? liveCreekStageFt : null);
+        let status = 'green';
+        let icon = '🏞️';
+        let statusText = 'NORMAL FLOW';
+        if (stg !== null) {
+          if (stg >= (site.minorFt || 17.0)) {
+            status = 'red';
+            icon = '🚨';
+            statusText = `FLOOD STAGE (${stg.toFixed(2)}')`;
+          } else if (stg >= (site.actionFt || 15.0)) {
+            status = 'yellow';
+            icon = '⚠️';
+            statusText = `ACTION STAGE (${stg.toFixed(2)}')`;
+          } else {
+            statusText = `STAGE ${stg.toFixed(2)}' (< ${site.actionFt || 15}')`;
+          }
+        }
+        return `
+          <div class="custom-marker-wrap" id="mapWrap-${site.id}">
+            <div class="elevation-water-badge ${status}" id="badge-${site.id}">
+              <span class="badge-loc">${site.shortName}</span>
+              <div class="badge-metrics">
+                <span class="ground-span">🏞️ Action: ${(site.actionFt || 15.0).toFixed(1)}'</span>
+                <span style="opacity:0.4;">|</span>
+                <span class="water-span ${status}">Stage: ${stg !== null ? stg.toFixed(2) + "'" : '--'}</span>
+              </div>
+              <div class="badge-status-row" style="color: ${status === 'red' ? '#f87171' : (status === 'yellow' ? '#fde047' : '#86efac')}">${statusText}</div>
+            </div>
+            <div class="map-pin-icon ${status}" id="pin-${site.id}">${icon}</div>
+          </div>
+        `;
+      }
+
+      if (site.type === 'onerain') {
+        return `
+          <div class="custom-marker-wrap" id="mapWrap-${site.id}">
+            <div class="elevation-water-badge green" id="badge-${site.id}">
+              <span class="badge-loc">${site.shortName}</span>
+              <div class="badge-metrics">
+                <span class="ground-span">📡 OneRain #${site.onerainId}</span>
+              </div>
+              <div class="badge-status-row" style="color:#38bdf8;">${site.sensorType || 'Creek Gauge'}</div>
+            </div>
+            <div class="map-pin-icon green" id="pin-${site.id}">📡</div>
+          </div>
+        `;
+      }
+
+      if (site.type === 'runoff') {
+        const rRate = (typeof liveRainRateInHr === 'number' && !isNaN(liveRainRateInHr)) ? liveRainRateInHr : 0.0;
+        const r6h = (typeof liveRain6hIn === 'number' && !isNaN(liveRain6hIn)) ? liveRain6hIn : 0.0;
+        let status = 'green';
+        let icon = '🌧️';
+        let statusText = `CLEAR (${rRate.toFixed(2)} in/hr)`;
+        if (rRate >= 0.25 || r6h >= 0.75) {
+          status = 'red';
+          icon = '🚨';
+          statusText = `TORRENTIAL RUNOFF (${rRate.toFixed(2)} in/hr)`;
+        } else if (rRate >= 0.10 || r6h >= 0.30) {
+          status = 'yellow';
+          icon = '⚠️';
+          statusText = `RUNOFF WATCH (${rRate.toFixed(2)} in/hr)`;
+        }
+        return `
+          <div class="custom-marker-wrap" id="mapWrap-${site.id}">
+            <div class="elevation-water-badge ${status}" id="badge-${site.id}">
+              <span class="badge-loc">${site.shortName}</span>
+              <div class="badge-metrics">
+                <span class="ground-span">⛰️ Elev: ${site.crown.toFixed(2)}'</span>
+                <span style="opacity:0.4;">|</span>
+                <span class="water-span ${status}">🌧️ ${rRate.toFixed(2)} in/hr</span>
+              </div>
+              <div class="badge-status-row" style="color: ${status === 'red' ? '#f87171' : (status === 'yellow' ? '#fde047' : '#86efac')}">${statusText}</div>
+            </div>
+            <div class="map-pin-icon ${status}" id="pin-${site.id}">${icon}</div>
+          </div>
+        `;
+      }
+
       let status = 'green';
       let icon = (site.type === 'boardwalk') ? '🪵' : ((site.type === 'trail' || site.type === 'park') ? '🌿' : '🚗');
       let statusText = '';
@@ -5874,6 +6320,62 @@
     }
 
     function generateMapPopupHtml(site, twl) {
+      if (site.type === 'usgsCreek') {
+        const live = (typeof usgsSitesLive !== 'undefined' && usgsSitesLive[site.usgsId]) ? usgsSitesLive[site.usgsId] : null;
+        const stg = (live && live.stage !== null && !isNaN(live.stage)) ? live.stage : (typeof liveCreekStageFt === 'number' ? liveCreekStageFt : null);
+        const cfs = (live && live.cfs !== null && !isNaN(live.cfs)) ? live.cfs : (typeof liveCreekFlowCfs === 'number' ? liveCreekFlowCfs : null);
+        return `
+          <div style="font-family: var(--font); color: var(--text-primary); font-size: 0.8rem; line-height: 1.35;">
+            <div style="font-weight: 800; font-size: 0.95rem; margin-bottom: 2px; color: var(--cyan);">${site.name}</div>
+            <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 8px;">📍 ${site.city}, Marin County · USGS ${site.usgsId}</div>
+            <div style="padding: 6px 8px; background: rgba(56,189,248,0.12); border-left: 3px solid #38bdf8; border-radius: 4px; margin-bottom: 8px;">
+              <b>Live Stage:</b> ${stg !== null ? stg.toFixed(2) + ' ft' : '--'} &nbsp;|&nbsp; <b>Flow:</b> ${cfs !== null ? Math.round(cfs).toLocaleString() + ' cfs' : '--'}
+            </div>
+            <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 8px;">
+              Action: <b>${site.actionFt}'</b> · Minor: <b>${site.minorFt}'</b> · Moderate: <b>${site.moderateFt}'</b> · Major: <b>${site.majorFt}'</b>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom: 6px;">
+              <a href="https://waterdata.usgs.gov/monitoring-location/${site.usgsId}/" target="_blank" rel="noopener" style="color:#38bdf8; font-weight:700; text-decoration:none;">USGS Gauge ↗</a>
+              <a href="https://marin.onerain.com/site/?site_id=${site.onerainId}&idiom=www_marincounty" target="_blank" rel="noopener" style="color:#38bdf8; font-weight:700; text-decoration:none;">OneRain #${site.onerainId} ↗</a>
+            </div>
+            <div style="font-size: 0.70rem; color: var(--text-muted); font-style: italic;">${site.desc}</div>
+          </div>
+        `;
+      }
+
+      if (site.type === 'onerain') {
+        const oneRainUrl = `https://marin.onerain.com/site/?site_id=${site.onerainId}&idiom=www_marincounty`;
+        const camHtml = site.camUrl ? `<a href="${site.camUrl}" target="_blank" rel="noopener" style="color:#c084fc; font-weight:700; text-decoration:none;">📹 Live Creek Cam ↗</a>` : '';
+        return `
+          <div style="font-family: var(--font); color: var(--text-primary); font-size: 0.8rem; line-height: 1.35;">
+            <div style="font-weight: 800; font-size: 0.95rem; margin-bottom: 2px; color: var(--cyan);">${site.name}</div>
+            <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 8px;">📍 ${site.city}, Marin County · ${site.sensorType}</div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom: 8px;">
+              <a href="${oneRainUrl}" target="_blank" rel="noopener" style="color:#38bdf8; font-weight:700; text-decoration:none;">Open OneRain #${site.onerainId} ↗</a>
+              ${camHtml}
+            </div>
+            <div style="font-size: 0.70rem; color: var(--text-muted); font-style: italic;">${site.desc}</div>
+          </div>
+        `;
+      }
+
+      if (site.type === 'runoff') {
+        const rRate = (typeof liveRainRateInHr === 'number' && !isNaN(liveRainRateInHr)) ? liveRainRateInHr : 0.0;
+        const r6h = (typeof liveRain6hIn === 'number' && !isNaN(liveRain6hIn)) ? liveRain6hIn : 0.0;
+        const r24h = (typeof liveRain24hIn === 'number' && !isNaN(liveRain24hIn)) ? liveRain24hIn : 0.0;
+        return `
+          <div style="font-family: var(--font); color: var(--text-primary); font-size: 0.8rem; line-height: 1.35;">
+            <div style="font-weight: 800; font-size: 0.95rem; margin-bottom: 2px; color: var(--cyan);">${site.name}</div>
+            <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 8px;">📍 ${site.city}, Marin County · Elev ${site.crown.toFixed(2)}' NAVD88</div>
+            <div style="padding: 6px 8px; background: rgba(56,189,248,0.12); border-left: 3px solid #38bdf8; border-radius: 4px; margin-bottom: 8px;">
+              <b>Live Rain Rate:</b> ${rRate.toFixed(2)} in/hr<br>
+              <b>6h Total:</b> ${r6h.toFixed(2)} in &nbsp;|&nbsp; <b>24h Total:</b> ${r24h.toFixed(2)} in
+            </div>
+            <div style="font-size: 0.70rem; color: var(--text-muted); font-style: italic;">${site.desc}</div>
+          </div>
+        `;
+      }
+
       let status = 'green';
       const crestName = site.crestLabel || (site.type === 'boardwalk' ? 'Boardwalk Deck' : 'Roadway Crown');
       const approachName = site.approachLabel || (site.type === 'boardwalk' ? 'Shoreline Approach' : 'Curb Gutter Invert');
@@ -6564,7 +7066,7 @@
       applyHashTab();
       window.addEventListener('hashchange', applyHashTab);
       if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js?v=cwc-wet-v86').catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=cwc-wet-v87').catch(() => {});
       }
       applyVehicleAndCarView();
       initHydrographDragScrub();
