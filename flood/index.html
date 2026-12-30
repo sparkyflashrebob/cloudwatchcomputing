@@ -2128,7 +2128,7 @@
           </div>
           <div style="background:rgba(15,23,42,0.65); border:1px solid rgba(148,163,184,0.18); border-radius:8px; padding:10px;">
             <div style="font-size:0.7rem; color:#94a3b8;">Runoff Trigger Threshold</div>
-            <div style="font-size:0.84rem; font-weight:700; color:#fbbf24; margin-top:4px;">&ge; 0.25 in/hr or &ge; 0.75 in/6h</div>
+            <div style="font-size:0.84rem; font-weight:700; color:#fbbf24; margin-top:4px;">&ge; 0.50 in/hr or &ge; 0.75 in/6h</div>
           </div>
         </div>
       </div>
@@ -4189,6 +4189,7 @@
       updateUI();
       renderTideExtremes();
       renderCreeksTab();
+      checkTorrentialRainNotification();
 
       const sbText = document.getElementById('statusBadgeText');
       if (sbText && sbText.textContent.includes('SYNCING')) {
@@ -5916,7 +5917,7 @@
             "crown": 15.74,
             "gutter": 15.24,
             "type": "runoff",
-            "desc": "Flash stormwater runoff & culvert overflow corridor (Elev 15.74' NAVD88). Triggered by torrential rain >= 0.25 in/hr."
+            "desc": "Flash stormwater runoff & culvert overflow corridor (Elev 15.74' NAVD88). Triggered by torrential rain >= 0.50 in/hr."
       }
 ];
 
@@ -6149,13 +6150,13 @@
       if (r6El) r6El.textContent = `${r6h.toFixed(2)} in`;
       if (r24El) r24El.textContent = `${r24h.toFixed(2)} in`;
       if (runoffBadge) {
-        if (rRate >= 0.25 || r6h >= 0.75) {
+        if (rRate >= 0.50 || r6h >= 0.75) {
           runoffBadge.textContent = '🔴 Torrential Runoff Alert';
           runoffBadge.style.background = 'rgba(239,68,68,0.18)';
           runoffBadge.style.color = '#f87171';
           runoffBadge.style.borderColor = 'rgba(239,68,68,0.45)';
-        } else if (rRate >= 0.10 || r6h >= 0.30) {
-          runoffBadge.textContent = '🟡 Wet / Runoff Watch';
+        } else if (rRate >= 0.25 || r6h >= 0.30) {
+          runoffBadge.textContent = '🟡 Heavy Rain / Watch';
           runoffBadge.style.background = 'rgba(245,158,11,0.18)';
           runoffBadge.style.color = '#fbbf24';
           runoffBadge.style.borderColor = 'rgba(245,158,11,0.45)';
@@ -6191,6 +6192,31 @@
             </div>
           `;
         }).join('');
+      }
+    }
+
+    function checkTorrentialRainNotification() {
+      const rRate = (typeof liveRainRateInHr === 'number' && !isNaN(liveRainRateInHr)) ? liveRainRateInHr : 0.0;
+      if (rRate < 0.50) return;
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      const now = Date.now();
+      let lastTs = 0;
+      try { lastTs = parseInt(localStorage.getItem('cwc_rain_notif_ts') || '0', 10); } catch(e) {}
+      if (now - lastTs < 60 * 60 * 1000) return;
+      try { localStorage.setItem('cwc_rain_notif_ts', String(now)); } catch(e) {}
+      const title = "🌧️ Torrential Rain Alert (>= 0.50 in/hr)";
+      const opts = {
+        body: `Live rainfall hit ${rRate.toFixed(2)} in/hr. Watch for street runoff and upstream creek surges.`,
+        icon: './icon-192.png',
+        tag: 'cwc-torrential-rain'
+      };
+      if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+        navigator.serviceWorker.ready.then(reg => {
+          if (reg && reg.showNotification) reg.showNotification(title, opts);
+          else new Notification(title, opts);
+        }).catch(() => { try { new Notification(title, opts); } catch(e) {} });
+      } else {
+        try { new Notification(title, opts); } catch(e) {}
       }
     }
 
@@ -6251,11 +6277,11 @@
         let status = 'green';
         let icon = '🌧️';
         let statusText = `CLEAR (${rRate.toFixed(2)} in/hr)`;
-        if (rRate >= 0.25 || r6h >= 0.75) {
+        if (rRate >= 0.50 || r6h >= 0.75) {
           status = 'red';
           icon = '🚨';
           statusText = `TORRENTIAL RUNOFF (${rRate.toFixed(2)} in/hr)`;
-        } else if (rRate >= 0.10 || r6h >= 0.30) {
+        } else if (rRate >= 0.25 || r6h >= 0.30) {
           status = 'yellow';
           icon = '⚠️';
           statusText = `RUNOFF WATCH (${rRate.toFixed(2)} in/hr)`;
@@ -7066,7 +7092,7 @@
       applyHashTab();
       window.addEventListener('hashchange', applyHashTab);
       if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js?v=cwc-wet-v87').catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=cwc-wet-v88').catch(() => {});
       }
       applyVehicleAndCarView();
       initHydrographDragScrub();
