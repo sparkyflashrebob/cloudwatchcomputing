@@ -1,0 +1,21 @@
+name: Marin Creek & Torrential Runoff 24/7 Watch
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+jobs:
+  creek-watch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run 24/7 Creek & 0.50 in/hr Rain Watch
+        run: python flood/scripts/creek_rapid_cloud_watch.py
