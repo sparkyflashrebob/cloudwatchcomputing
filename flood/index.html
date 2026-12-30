@@ -6195,6 +6195,29 @@
       }
     }
 
+    function showAndroidSafeNotification(title, body, tag) {
+      if (!('Notification' in window) || Notification.permission !== 'granted') return false;
+      const opts = {
+        body: body,
+        icon: './icon-192.png',
+        vibrate: [300, 150, 300, 150, 600],
+        tag: tag || 'cwc-flood-alert',
+        requireInteraction: true
+      };
+      if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+        navigator.serviceWorker.ready.then(reg => {
+          if (reg && reg.showNotification) {
+            reg.showNotification(title, opts);
+          } else {
+            try { new Notification(title, opts); } catch(e) {}
+          }
+        }).catch(() => { try { new Notification(title, opts); } catch(e) {} });
+      } else {
+        try { new Notification(title, opts); } catch(e) {}
+      }
+      return true;
+    }
+
     function checkTorrentialRainNotification() {
       const rRate = (typeof liveRainRateInHr === 'number' && !isNaN(liveRainRateInHr)) ? liveRainRateInHr : 0.0;
       if (rRate < 0.50) return;
@@ -6204,20 +6227,11 @@
       try { lastTs = parseInt(localStorage.getItem('cwc_rain_notif_ts') || '0', 10); } catch(e) {}
       if (now - lastTs < 60 * 60 * 1000) return;
       try { localStorage.setItem('cwc_rain_notif_ts', String(now)); } catch(e) {}
-      const title = "🌧️ Torrential Rain Alert (>= 0.50 in/hr)";
-      const opts = {
-        body: `Live rainfall hit ${rRate.toFixed(2)} in/hr. Watch for street runoff and upstream creek surges.`,
-        icon: './icon-192.png',
-        tag: 'cwc-torrential-rain'
-      };
-      if (navigator.serviceWorker && navigator.serviceWorker.ready) {
-        navigator.serviceWorker.ready.then(reg => {
-          if (reg && reg.showNotification) reg.showNotification(title, opts);
-          else new Notification(title, opts);
-        }).catch(() => { try { new Notification(title, opts); } catch(e) {} });
-      } else {
-        try { new Notification(title, opts); } catch(e) {}
-      }
+      showAndroidSafeNotification(
+        "🌧️ Torrential Rain Alert (>= 0.50 in/hr)",
+        `Live rainfall hit ${rRate.toFixed(2)} in/hr. Watch for street runoff and upstream creek surges.`,
+        'cwc-torrential-rain'
+      );
     }
 
     function generateMapPinHtml(site, twl) {
@@ -7092,7 +7106,7 @@
       applyHashTab();
       window.addEventListener('hashchange', applyHashTab);
       if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js?v=cwc-wet-v88').catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=cwc-wet-v89').catch(() => {});
       }
       applyVehicleAndCarView();
       initHydrographDragScrub();
@@ -7204,10 +7218,11 @@
             btn.style.borderColor = "#22c55e";
             btn.style.color = "#4ade80";
           }
-          new Notification("🌊 CWC Marin Flood Watch WET", {
-            body: "Real-time notifications enabled for your Samsung Galaxy / Android device!",
-            icon: "favicon.ico"
-          });
+          showAndroidSafeNotification(
+            "🌊 CWC Marin Flood Watch FET",
+            "Real-time notifications enabled for your Samsung Galaxy / Android device!",
+            'cwc-enable-test'
+          );
         } else {
           alert("Notification permission was denied. You can enable it in Chrome / Android Site Settings.");
         }
@@ -7216,36 +7231,39 @@
       }
     }
 
-    function sendTestSmsAlert() {
+    async function sendTestSmsAlert() {
       const phone = document.getElementById('alertPhoneInput').value.trim();
       const carrier = document.getElementById('alertCarrierSelect').value;
       const cleanDigits = phone.replace(/\D/g, '');
       const feedback = document.getElementById('alertFeedbackBox');
 
+      const sampleMsg = `[Larkspur FloodWatch] TEST ALERT: Rain >= 0.50 in/hr or creek surge test notification on your Galaxy S24.`;
+
+      if ('Notification' in window) {
+        if (Notification.permission === 'default') {
+          try { await Notification.requestPermission(); } catch(e) {}
+        }
+        if (Notification.permission === 'granted') {
+          showAndroidSafeNotification("🌊 CWC Marin Flood Watch • Test Alert", sampleMsg, 'cwc-test-alert');
+        }
+      }
+
       if (!cleanDigits || cleanDigits.length < 10) {
         if (feedback) {
           feedback.style.display = 'block';
-          feedback.style.color = '#f87171';
-          feedback.textContent = "⚠️ Please enter a valid 10-digit mobile phone number.";
+          feedback.style.color = ('Notification' in window && Notification.permission === 'granted') ? '#4ade80' : '#f87171';
+          feedback.innerHTML = ('Notification' in window && Notification.permission === 'granted')
+            ? `🔔 <strong>Android Test Notification Sent!</strong><br/><span style="color:#cbd5e1; font-size:0.71rem;">(Enter a 10-digit phone number above if you also want to preview the SMS gateway.)</span>`
+            : "⚠️ Please enable Android notifications above or enter a valid 10-digit mobile phone number.";
         }
         return;
       }
 
       const gateway = CARRIER_GATEWAYS[carrier] ? `${cleanDigits}${CARRIER_GATEWAYS[carrier]}` : cleanDigits;
-      const sampleMsg = `[Larkspur FloodWatch] TEST ALERT: Big Drain #1 surcharging (7.28' TWL). Front stalls taking water (+1"). Move cars parked in front stalls.`;
-
-      // Trigger native notification if permitted
-      if ('Notification' in window && Notification.permission === 'granted') {
-        new Notification("🌊 CWC Marin Flood Watch WET • Test Alert", {
-          body: sampleMsg,
-          icon: "favicon.ico"
-        });
-      }
-
       if (feedback) {
         feedback.style.display = 'block';
         feedback.style.color = '#38bdf8';
-        feedback.innerHTML = `📨 <strong>Test Alert Generated!</strong> Destination: <code style="font-family:var(--mono);">${gateway}</code><br/><span style="color:#cbd5e1; font-size:0.71rem;">${sampleMsg}</span>`;
+        feedback.innerHTML = `📨 <strong>Test Alert Sent!</strong> Destination: <code style="font-family:var(--mono);">${gateway}</code><br/><span style="color:#cbd5e1; font-size:0.71rem;">${sampleMsg}</span>`;
       }
     }
 
